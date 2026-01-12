@@ -22,4 +22,16 @@
 
 'ip a'
 
-<img width="569" height="262" alt="{D2B61005-0BE7-4AB6-92C8-FB597E9E29D8}" src="https://github.com/user-attachments/assets/0ed81b96-3996-4787-a0e3-dd0cd8e930c3" />
+<img width="568" height="244" alt="image" src="https://github.com/user-attachments/assets/576deb04-7e1a-496a-bc52-4f4f6df67fdd" />
+
+## Configuring fw01 
+
+* Configure network settings in Proxmox
+
+<img width="915" height="339" alt="image" src="https://github.com/user-attachments/assets/4e13a555-ad09-4a14-8011-f4c911ee0783" />
+
+net0 - WAN
+
+net1 - LAN
+
+net2 - DMZ
