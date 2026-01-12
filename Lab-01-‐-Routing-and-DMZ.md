@@ -19,3 +19,7 @@
 `sudo hostnamectl set-hostname rw01-nydia`
 
 4. Make sure you have a static ip that matches the one in the IP assignments spreadsheet.
+
+'ip a'
+
+<img width="569" height="262" alt="{D2B61005-0BE7-4AB6-92C8-FB597E9E29D8}" src="https://github.com/user-attachments/assets/0ed81b96-3996-4787-a0e3-dd0cd8e930c3" />
