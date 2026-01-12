@@ -35,3 +35,35 @@ net0 - WAN
 net1 - LAN
 
 net2 - DMZ
+
+1. Set hostname
+
+`conf`
+
+`set system host-name fw01-nydia`
+
+`commit`
+
+`save`
+
+2. Check interfaces don't have DHCP connection
+
+`show interfaces` 
+
+none should list dhcp
+
+3. Add descriptions for ethernet connections 
+
+`set interfaces ethernet eth0 description SEC350-WAN `
+
+`set interfaces ethernet eth1 description SEC350-LAN `
+
+`set interfaces ethernet eth2 description SEC350-DMZ `
+
+<img width="727" height="158" alt="image" src="https://github.com/user-attachments/assets/85580f3e-aa97-4e0c-ae1b-756db4d9c7a4" />
+
+4. Set interface IPs
+
+`set interfaces ethernet eth1 address 172.16.150.2/255.255.255.0`
+
+`set interfaces ethernet eth2 address 172.16.50.3/255.255.255.248`
