@@ -64,6 +64,12 @@ none should list dhcp
 
 4. Set interface IPs
 
-`set interfaces ethernet eth1 address 172.16.150.2/255.255.255.0`
+`set interfaces ethernet eth0 address 10.0.17.124/24`
 
-`set interfaces ethernet eth2 address 172.16.50.3/255.255.255.248`
+`set interfaces ethernet eth1 address 172.16.150.2/24`
+
+`set interfaces ethernet eth2 address 172.16.50.3/29`
+
+`commit `
+
+`save`
