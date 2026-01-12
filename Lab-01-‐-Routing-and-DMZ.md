@@ -73,3 +73,49 @@ none should list dhcp
 `commit `
 
 `save`
+
+<img width="722" height="226" alt="image" src="https://github.com/user-attachments/assets/fdca0344-6a81-41a0-be16-6b81f1f34e66" />
+
+5. Set default gateway and DNS server
+
+`set protocols static route 0.0.0.0/0 net-hop 10.0.17.2`
+
+`set system name-server 10.0.17.2`
+
+`commit`
+
+`save`
+
+## Configuring web01
+
+ * Configure network settings in Proxmox
+
+network adapter should be on DMZ
+
+1. Set ip & hostname
+
+`sudo nmtui`
+
+172.16.50.3/29
+
+gateway - 172.16.50.2
+
+hostname - web01-nydia
+
+2. add a sudo user
+
+`sudo adduser nydia`
+
+`sudo passwd nydia`
+
+`sudo usermode -aG wheel nydia`
+
+`id nydia ` (should show wheel group)
+
+3. change password for champuser
+
+passwd champuser
+
+
+
+
