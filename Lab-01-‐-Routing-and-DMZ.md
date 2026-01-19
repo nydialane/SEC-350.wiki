@@ -116,6 +116,18 @@ hostname - web01-nydia
 
 passwd champuser
 
+4. ping the gateway to check connectivity
 
+<img width="524" height="139" alt="image" src="https://github.com/user-attachments/assets/6935735b-1908-48df-8986-226cd056ec59" />
+
+## Configuring fw01 for NAT and DNS Forwarding on fw01
+
+`configure`
+`set nat source rule 10 description "NAT FROM DMZ to WAN"`
+`set nat source rule 10 outbound-interface name eth0`
+`set nat source rule 10 source address 172.16.50.0/29`
+`set nat source rule 10 translation address masquerade`
+`commit`
+`save`
 
 
