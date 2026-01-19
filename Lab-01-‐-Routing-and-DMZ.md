@@ -68,7 +68,7 @@ none should list dhcp
 
 `set interfaces ethernet eth1 address 172.16.150.2/24`
 
-`set interfaces ethernet eth2 address 172.16.50.3/29`
+`set interfaces ethernet eth2 address 172.16.50.2/29`
 
 `commit `
 
