@@ -1,6 +1,7 @@
 ## From rw01:
 
 Shows that before configuration, log entries don't have an indication of the timezone or the year
+
 <img width="484" height="111" alt="image" src="https://github.com/user-attachments/assets/19282583-76a3-46bb-8a79-6ebfa4456d0b" />
 
 Fix this by commenting out this line in /etc/rsyslog.conf:
