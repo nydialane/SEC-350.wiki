@@ -1,0 +1,22 @@
+WKS01 setup:
+
+* This system will be a Windows client VM that represents a typical client in our internal LAN (SEC-350-LAN). 
+
+* Create a named user and add it to the host's local administrators group. 
+
+`net user /add [username] [password]`
+
+`net localgroup administrators [username] /add`
+
+<img width="548" height="126" alt="image" src="https://github.com/user-attachments/assets/b2fe4f8a-57eb-4197-a837-b5996ee3c766" />
+
+
+* Change the hostname to wks01-yourname
+
+<img width="801" height="631" alt="image" src="https://github.com/user-attachments/assets/0d249d34-50aa-41bf-8032-15d92e67b42d" />
+
+* Configure IP address
+
+<img width="396" height="451" alt="image" src="https://github.com/user-attachments/assets/3360c6a9-19da-4e90-8706-51e998406d28" />
+
+
