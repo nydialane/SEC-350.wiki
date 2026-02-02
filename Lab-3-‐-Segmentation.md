@@ -110,7 +110,7 @@ change the hostname
 
 network 
 
-<img width="397" height="453" alt="image" src="https://github.com/user-attachments/assets/40fe343c-10dd-4a3b-82ba-8509f797612e" />
+<img width="395" height="456" alt="image" src="https://github.com/user-attachments/assets/107d5ee9-b1a0-4b12-8d4d-14e8e63a36d3" />
 
 ##  RIP on FW1 and FW-MGMT
 
