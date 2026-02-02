@@ -73,13 +73,62 @@ Access the DMZ based web server from WKS01
 
 * Add descriptions for ethernet connections
 
-set interfaces ethernet eth0 description SEC350-LAN
+`set interfaces ethernet eth0 description SEC350-LAN`
 
-set interfaces ethernet eth1 description SEC350-MGMT
+`set interfaces ethernet eth1 description SEC350-MGMT`
 
 * Set interface IPs
 
-set interfaces ethernet eth0 address 172.16.150.3/24
+`set interfaces ethernet eth0 address 172.16.150.3/24`
 
-set interfaces ethernet eth1 address 172.16.200.2/28
+`set interfaces ethernet eth1 address 172.16.200.2/28`
+
+* set gateway next-hop (static route) & name server to your FW01’s LAN interface address 
+
+`set protocols static route 0.0.0.0/0 next-hop 172.16.150.2`
+
+* set dns forwarding such that requests are allowed from your management subnet and management interface
+
+`set system name-server 172.16.150.2`
+
+`commit`
+
+`save`
+
+
+## Configure mgmt02
+
+Add a named administrative user
+
+`net user /add [username] [password]`
+
+`net localgroup administrators [username] /add`
+
+change the hostname
+
+<img width="814" height="641" alt="image" src="https://github.com/user-attachments/assets/af45ede4-0d7f-4db6-9ed6-74b4832463f6" />
+
+network 
+
+<img width="397" height="453" alt="image" src="https://github.com/user-attachments/assets/40fe343c-10dd-4a3b-82ba-8509f797612e" />
+
+##  RIP on FW1 and FW-MGMT
+
+* **On fw01**, enable RIP on eth1(LAN) and advertise the DMZ Network
+
+`set protocols rip interface eth1`
+
+share routes to the DMZ
+
+`set protocols rip network 172.16.50.0/29`
+
+* **On fw-mgmt**, Enable RIP on eth0(LAN) and advertise the MGMT network
+
+`set protocols rip interface eth0`
+
+share routes to the management network
+
+`set protocols rip network '172.16.200.0/28'`
+
+
 
