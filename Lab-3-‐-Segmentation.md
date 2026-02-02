@@ -65,9 +65,21 @@ Access the DMZ based web server from WKS01
 
 `save`
 
-* Configure interface descriptions and addresses
+### Configure interface descriptions and addresses
 
-> Check interfaces don't have DHCP connection
+* Check interfaces don't have DHCP connection
 
 `show interfaces`
+
+* Add descriptions for ethernet connections
+
+set interfaces ethernet eth0 description SEC350-LAN
+
+set interfaces ethernet eth1 description SEC350-MGMT
+
+* Set interface IPs
+
+set interfaces ethernet eth0 address 172.16.150.3/24
+
+set interfaces ethernet eth1 address 172.16.200.2/28
 
