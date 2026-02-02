@@ -19,10 +19,6 @@
 
 <img width="396" height="451" alt="image" src="https://github.com/user-attachments/assets/3360c6a9-19da-4e90-8706-51e998406d28" />
 
-Check connectivity, hostname, and user configuration
-
-<img width="475" height="250" alt="image" src="https://github.com/user-attachments/assets/c6a0eadc-1302-47c7-b74a-bd1d3e4ac537" />
-
 
 ## Update fw01 LAN configuration:
 
@@ -42,6 +38,13 @@ Check connectivity, hostname, and user configuration
 
 <img width="1626" height="393" alt="image" src="https://github.com/user-attachments/assets/b4a76589-4ba7-42fb-8a6c-16089401abc4" />
 
-Check connectivity, hostname, and user configuration
 
-<img width="475" height="250" alt="image" src="https://github.com/user-attachments/assets/d1f60ef3-3a6a-49c8-8c9e-ca9dd007e4e7" />
+***
+
+Check connectivity, hostname, and user configuration on wks01:
+
+<img width="475" height="250" alt="image" src="https://github.com/user-attachments/assets/c6a0eadc-1302-47c7-b74a-bd1d3e4ac537" />
+
+Access the DMZ based web server from WKS01
+
+<img width="934" height="434" alt="image" src="https://github.com/user-attachments/assets/1e3d7997-61f8-4b5a-a9fc-f2af1806a778" />
