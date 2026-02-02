@@ -21,6 +21,7 @@
 
 Check connectivity, hostname, and user configuration
 
+<img width="475" height="250" alt="image" src="https://github.com/user-attachments/assets/c6a0eadc-1302-47c7-b74a-bd1d3e4ac537" />
 
 
 ## Update fw01 LAN configuration:
