@@ -55,3 +55,19 @@ Access the DMZ based web server from WKS01
 
 <img width="1266" height="374" alt="image" src="https://github.com/user-attachments/assets/4a760e58-9f67-4433-a271-96fd3cfafe07" />
 
+* Configure hostname
+
+`conf`
+
+`set system host-name fw-mgmt01-nydia`
+
+`commit`
+
+`save`
+
+* Configure interface descriptions and addresses
+
+> Check interfaces don't have DHCP connection
+
+`show interfaces`
+
