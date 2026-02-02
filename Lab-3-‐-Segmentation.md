@@ -19,4 +19,18 @@
 
 <img width="396" height="451" alt="image" src="https://github.com/user-attachments/assets/3360c6a9-19da-4e90-8706-51e998406d28" />
 
+Update fw01 LAN configuration:
 
+`configure`
+
+`set nat source rule 30 description "NAT FROM MGMT to WAN"`
+
+`set nat source rule 30 outbound-interface name eth3`
+
+`set nat source rule 30 source address 172.16.200.0/28`
+
+`set nat source rule 30 translation address masquerade`
+
+`commit`
+
+`save`
