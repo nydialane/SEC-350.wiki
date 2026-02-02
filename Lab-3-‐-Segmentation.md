@@ -19,6 +19,10 @@
 
 <img width="396" height="451" alt="image" src="https://github.com/user-attachments/assets/3360c6a9-19da-4e90-8706-51e998406d28" />
 
+Check connectivity, hostname, and user configuration
+
+
+
 ## Update fw01 LAN configuration:
 
 `configure`
@@ -37,4 +41,6 @@
 
 <img width="1626" height="393" alt="image" src="https://github.com/user-attachments/assets/b4a76589-4ba7-42fb-8a6c-16089401abc4" />
 
+Check connectivity, hostname, and user configuration
 
+<img width="475" height="250" alt="image" src="https://github.com/user-attachments/assets/d1f60ef3-3a6a-49c8-8c9e-ca9dd007e4e7" />
