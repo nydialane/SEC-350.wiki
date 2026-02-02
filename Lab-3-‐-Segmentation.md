@@ -48,3 +48,10 @@ Check connectivity, hostname, and user configuration on wks01:
 Access the DMZ based web server from WKS01
 
 <img width="934" height="434" alt="image" src="https://github.com/user-attachments/assets/1e3d7997-61f8-4b5a-a9fc-f2af1806a778" />
+
+## Configure fw-mgmt:
+
+* add a network adapter and configure eth0 -> LAN and eth1 -> MGMT
+
+<img width="1266" height="374" alt="image" src="https://github.com/user-attachments/assets/4a760e58-9f67-4433-a271-96fd3cfafe07" />
+
