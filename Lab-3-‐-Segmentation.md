@@ -166,5 +166,15 @@ Connect wazuh computer to MGMT network
 
 <img width="542" height="185" alt="image" src="https://github.com/user-attachments/assets/fd5ad2ff-7673-4c57-8544-3acc09d8af63" />
 
+* edit the config file
 
+`sudo vi /etc/netplan/50-cloud-init.yaml`
+
+<img width="651" height="301" alt="image" src="https://github.com/user-attachments/assets/e88b89a9-00e0-49ff-b80c-e222a24e4592" />
+
+
+
+
+
+ 
 
