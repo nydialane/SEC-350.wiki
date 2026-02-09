@@ -91,9 +91,16 @@ Access the DMZ based web server from WKS01
 
 `set system name-server 172.16.150.2`
 
+`set service dns forwarding listen-address 172.16.200.2`
+
+`set service dns forwarding allow-from 172.16.200.0/28`
+
+`set service dns forwarding system`
+
 `commit`
 
 `save`
+
 
 
 ## Configure mgmt02
