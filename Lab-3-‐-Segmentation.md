@@ -148,7 +148,7 @@ Connect wazuh computer to MGMT network
 
 `# make user`
 
-`sudo useradd nydia `
+`sudo adduser nydia `
 
 `# add to sudo users`
 
