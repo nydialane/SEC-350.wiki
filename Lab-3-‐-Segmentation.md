@@ -146,7 +146,7 @@ Connect wazuh computer to MGMT network
 
 * add sudo user:
 
-`# make user`
+`# make user - DO NOT DO USERADD, it will not make home directory and whatnot`
 
 `sudo adduser nydia `
 
