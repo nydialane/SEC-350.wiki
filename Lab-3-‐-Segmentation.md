@@ -103,6 +103,8 @@ Access the DMZ based web server from WKS01
 
 
 
+
+
 ## Configure mgmt02
 
 Add a named administrative user
@@ -194,10 +196,52 @@ test that it can properly ping out:
 
 `save`
 
+## Export fw config 
+
+
+### fw01:
+
+* on fw01 -
+
+`# add the info to a file`
+
+`show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" > /config/fw01-config-1.txt`
+
+`set service ssh`
+
+`commit`
+
+`save`
+
+* on mgmt01
+
+scp nydia@172.16.150.2:/config/fw01-config-1.txt .
+
+* on fw01
+
+`delete service ssh`
+
+`commit`
+
+`save`
+
+
+### fw-mgmt01:
+
+* on fw-mgmt
+
+`show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" > /config/fw-mgmt01-config-1.txt`
+
+`set service ssh`
+
+`commit`
+
+`save`
+
+* on mgmt02
+
+`scp vyos@172.16.200.2:/config/fw-mgmt01-config-1.txt`
 
 
 
-
-
- 
 
