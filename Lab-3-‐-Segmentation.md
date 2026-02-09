@@ -158,8 +158,13 @@ Connect wazuh computer to MGMT network
 
 `su nydia`
 
-* set hostname
+* change hostname
 
 `sudo hostnamectl set-hostname wuzuh-nydia`
+
+`sudo vi /etc/hosts`
+
+<img width="542" height="185" alt="image" src="https://github.com/user-attachments/assets/fd5ad2ff-7673-4c57-8544-3acc09d8af63" />
+
 
 
