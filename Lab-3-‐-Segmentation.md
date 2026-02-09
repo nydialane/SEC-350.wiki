@@ -244,7 +244,7 @@ scp nydia@172.16.150.2:/config/fw01-config-1.txt .
 
 * move the file from system32 to user
 
-scp C:\Users\nydia\fw-mgmt01-config-1.txt nydia@172.16.150.10:/home/nydia
+`scp C:\Users\nydia\fw-mgmt01-config-1.txt nydia@172.16.150.10:/home/nydia`
 
 * set up github connection and push files
 
