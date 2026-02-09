@@ -137,5 +137,29 @@ share routes to the management network
 
 `set protocols rip network '172.16.200.0/28'`
 
+## Configure server Wazuh
+
+Connect wazuh computer to MGMT network
+
+<img width="716" height="502" alt="image" src="https://github.com/user-attachments/assets/76a04500-457e-439a-8d0a-c542250b8109" />
+
+
+* add sudo user:
+
+`# make user`
+
+`sudo useradd nydia `
+
+`# add to sudo users`
+
+`sudo usermod -aG sudo nydia`
+
+`# enter user`
+
+`su nydia`
+
+* set hostname
+
+`sudo hostnamectl set-hostname wuzuh-nydia`
 
 
