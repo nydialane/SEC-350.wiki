@@ -170,7 +170,30 @@ Connect wazuh computer to MGMT network
 
 `sudo vi /etc/netplan/50-cloud-init.yaml`
 
-<img width="651" height="301" alt="image" src="https://github.com/user-attachments/assets/e88b89a9-00e0-49ff-b80c-e222a24e4592" />
+<img width="630" height="281" alt="image" src="https://github.com/user-attachments/assets/97769d04-2348-45dc-950c-2ee9237590ed" />
+
+`sudo netplan apply`
+
+test that it can properly ping out:
+
+<img width="714" height="277" alt="image" src="https://github.com/user-attachments/assets/5b681359-098f-41e5-a0d4-5411c1895c88" />
+
+## Update client logging configurations
+
+* On web01, remove your rsyslog dropin configuration from /etc/rsyslog.d
+
+`sudo rm /etc/rsyslog.d/sec350.conf`
+
+* On fw1, delete syslog host 172.16.50.5 setting from configuration
+ 
+`configure`
+
+`delete system syslog remote 172.16.50.5`
+
+`commit `
+
+`save`
+
 
 
 
