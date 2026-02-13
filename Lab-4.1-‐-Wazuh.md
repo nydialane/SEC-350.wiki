@@ -4,9 +4,9 @@
 
 `curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i`
 
-* log into the web interface via https://172.16.150.10 using the credentials that were given
+* log into the web interface via https://172.16.200.10 using the credentials that were given
 
-<img width="1270" height="794" alt="image" src="https://github.com/user-attachments/assets/c6f348d0-84dd-47be-8bf6-97c9752a3cdb" />
+<img width="1293" height="654" alt="image" src="https://github.com/user-attachments/assets/97c3e555-dd40-4c50-8567-1eac8d8e4af5" />
 
 * go to the groups screen 
 
