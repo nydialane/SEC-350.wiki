@@ -30,13 +30,14 @@
               - Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01
 
 * Installing chkconfig
-
+```
 ssh nydia@172.16.50.3
 sudo yum install chkconfig
 sudo WAZUH_MANAGER='172.16.150.10' WAZUH_AGENT_GROUP='linux' yum install https://packages.wazuh.com/4.x/yum/wazuh-agent-4.3.11-1.x86_64.rpm
 sudo systemctl daemon-reload
 sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
+```
 
 * Commands for install on web01
 
