@@ -4,7 +4,31 @@
 
 `curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i`
 
-admin password:
-KZDzXe?X97sRCXcwfkb*u*NrhG1gjQ+D
+* log into the web interface via https://172.16.150.10 using the credentials that were given
+
+<img width="1270" height="794" alt="image" src="https://github.com/user-attachments/assets/c6f348d0-84dd-47be-8bf6-97c9752a3cdb" />
+
+* go to the groups screen 
+
+<img width="641" height="409" alt="image" src="https://github.com/user-attachments/assets/54f8dc67-b75c-4d2a-885d-642818441bf4" />
+
+* add a new group called "linux"
+
+<img width="1275" height="317" alt="image" src="https://github.com/user-attachments/assets/31724e70-55df-471b-9be0-b82a187e7118" />
+
+* deploy a new agent with...
+
+
+              - Redhat/CentoS
+              - CentOS 6 or higher (Note, it will work on Rocky)
+              - x86_64
+              - 172.16.200.10
+              - Linux
+              - This will give you syntax for a command that you can run on Web01 to install the agent, but first … 
+              - Install chkconfig on web01
+              - Then run the wazuh provided commands on web01 
+              - Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01
+
+
 
 
