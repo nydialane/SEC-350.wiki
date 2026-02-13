@@ -47,6 +47,6 @@ sudo WAZUH_MANAGER='172.16.150.10' WAZUH_AGENT_GROUP='linux' yum install https:/
 
 ```
 sudo systemctl daemon-reload
-sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
+sudo systemctl status wazuh-agent
 ```
