@@ -39,7 +39,19 @@ save
 
 * On fw01, monitor your firewall logs
 
-` tail -f /var/log/messages.1 | grep WAN `
+`tail -f /var/log/messages | grep WAN `
+
+* attempt to connect on rw01 to web01 again and view the logs
+
+* information in the logs 
+
+           - That the default drop rule for WAN-TO-DMZ via eth0 was invoked
+           - The source ip is rw01
+           - The destination ip is web01
+           - The protocol is ICMP
+                      - Tip: Type and Code = Key ICMP elements
+
+
 
 
 
