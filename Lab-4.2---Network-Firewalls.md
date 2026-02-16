@@ -90,12 +90,45 @@ save
 
 ## DMZ and LAN Traffic Firewalls
 
-
 ```
 set firewall ipv4 name DMZ-to-LAN default-action drop
-set firewall ipv4 name LAN-to-DMZ default-log 
+set firewall ipv4 name LAN-to-DMZ default-action drop
+set firewall ipv4 name DMZ-to-LAN default-log 
+set firewall ipv4 name LAN-to-DMZ default-log
 
 set firewall zone LAN from DMZ firewall name DMZ-to-LAN
 set firewall zone DMZ from LAN firewall name LAN-to-DMZ 
 
+# assign to zones
+
+set firewall zone LAN from DMZ firewall name DMZ-to-LAN 
+set firewall zone DMZ from LAN firewall name LAN-to-DMZ
+
 ```
+
+## Allow Wazuh agent communications
+
+```
+set firewall ipv4 name DMZ-to-LAN rule 10 description "Allow Wazuh agent communications"
+set firewall ipv4 name DMZ-to-LAN rule 10 action accept
+set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514-1515
+set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp
+```
+
+<img width="557" height="133" alt="image" src="https://github.com/user-attachments/assets/760ef0e0-b622-48fa-9b0d-49bc2aa17d94" />
+
+
+## Allowing established Wazuh traffic back
+
+
+```
+set firewall ipv4 name LAN-to-DMZ rule 1 description "Allow packets back from Wazuh to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 1 action accept
+set firewall ipv4 name LAN-to-DMZ rule 1 state established
+set firewall ipv4 name LAN-to-DMZ rule 1 state related
+```
+
+<img width="554" height="112" alt="image" src="https://github.com/user-attachments/assets/065024c6-aadd-4dbc-8cd5-183c4373159b" />
+
+
