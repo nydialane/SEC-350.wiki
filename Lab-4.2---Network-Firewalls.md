@@ -51,8 +51,27 @@ save
            - The protocol is ICMP
                       - Tip: Type and Code = Key ICMP elements
 
+<img width="752" height="63" alt="image" src="https://github.com/user-attachments/assets/ea02c5dc-e70f-4c4d-8385-f2a08992bdd0" />
 
+## Allow http inbound
 
+* append rule 10 to the WAN-to-DMZ firewall
 
+```
+configure
+set firewall ipv4 name WAN-to-DMZ rule 10 action 'accept'
+set firewall ipv4 name WAN-to-DMZ rule 10 description 'Allow HTTP to web01'
+set firewall ipv4 name WAN-to-DMZ rule 10 destination address '172.16.50.3'
+set firewall ipv4 name WAN-to-DMZ rule 10 destination port '80'
+set firewall ipv4 name WAN-to-DMZ rule 10 protocol 'tcp'
+commit
+save
+```
 
+<img width="737" height="211" alt="image" src="https://github.com/user-attachments/assets/9e74a666-4345-4e31-8da1-168af296eeae" />
 
+* Try to connect via http, the connection should still fail
+
+<img width="352" height="56" alt="image" src="https://github.com/user-attachments/assets/3e4fd636-5fdd-44b9-8866-7dc4930cb87b" />
+
+## Allowing established connections back out again
