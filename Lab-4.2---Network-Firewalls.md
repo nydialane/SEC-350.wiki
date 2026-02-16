@@ -33,3 +33,14 @@ commit
 save
 ```
 
+* From rw01 try to connect to web01 - it should fail
+
+<img width="471" height="107" alt="image" src="https://github.com/user-attachments/assets/3a903527-0dac-4a7e-b8e3-7c44229c33a8" />
+
+* On fw01, monitor your firewall logs
+
+` tail -f /var/log/messages.1 | grep WAN `
+
+
+
+
