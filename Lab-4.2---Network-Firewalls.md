@@ -1,3 +1,4 @@
+# Task 1
 
 ## Configuring fw01:
 
@@ -10,6 +11,7 @@ set firewall zone LAN member interface eth1
 set firewall zone DMZ member interface eth2
 commit save
 ```
+# Task 2
 
 ## Creating default drop and log rules across fw01
 
@@ -75,3 +77,13 @@ save
 <img width="352" height="56" alt="image" src="https://github.com/user-attachments/assets/3e4fd636-5fdd-44b9-8866-7dc4930cb87b" />
 
 ## Allowing established connections back out again
+
+```
+configure
+set firewall ipv4 name DMZ-to-WAN rule 1 action 'accept'
+set firewall ipv4 name DMZ-to-WAN rule 1 description 'Allow established/related from WAN'
+set firewall ipv4 name DMZ-to-WAN rule 1 state established 'enable'
+set firewall ipv4 name DMZ-to-WAN rule 1 state related 'enable'
+commit
+save
+``` 
