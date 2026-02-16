@@ -82,8 +82,9 @@ save
 configure
 set firewall ipv4 name DMZ-to-WAN rule 1 action 'accept'
 set firewall ipv4 name DMZ-to-WAN rule 1 description 'Allow established/related from WAN'
-set firewall ipv4 name DMZ-to-WAN rule 1 state established 'enable'
-set firewall ipv4 name DMZ-to-WAN rule 1 state related 'enable'
+set firewall ipv4 name DMZ-to-WAN rule 1 state established
+set firewall ipv4 name DMZ-to-WAN rule 1 state related
 commit
 save
 ``` 
+
