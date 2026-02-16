@@ -88,3 +88,14 @@ commit
 save
 ``` 
 
+## DMZ and LAN Traffic Firewalls
+
+
+```
+set firewall ipv4 name DMZ-to-LAN default-action drop
+set firewall ipv4 name LAN-to-DMZ default-log 
+
+set firewall zone LAN from DMZ firewall name DMZ-to-LAN
+set firewall zone DMZ from LAN firewall name LAN-to-DMZ 
+
+```
