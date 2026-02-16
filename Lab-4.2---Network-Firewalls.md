@@ -131,4 +131,62 @@ set firewall ipv4 name LAN-to-DMZ rule 1 state related
 
 <img width="554" height="112" alt="image" src="https://github.com/user-attachments/assets/065024c6-aadd-4dbc-8cd5-183c4373159b" />
 
+## Configure LAN-TO-WAN Firewall
+
+
+```
+set firewall ipv4 name LAN-to-WAN default-action drop
+set firewall ipv4 name LAN-to-WAN default-log 
+set firewall zone WAN from LAN firewall name LAN-to-WAN
+set firewall ipv4 name LAN-to-WAN rule 1 description "Allow LAN to WAN all connections"
+set firewall ipv4 name LAN-to-WAN rule 1 action accept
+```
+
+<img width="476" height="117" alt="image" src="https://github.com/user-attachments/assets/f5a75519-31b7-4c64-b428-8b1fb4e9768e" />
+
+## Configure WAN-to-LAN Firewall
+
+```
+set firewall ipv4 name WAN-to-LAN default-action drop
+set firewall ipv4 name WAN-to-LAN default-log 
+set firewall zone LAN from WAN firewall name LAN-to-WAN
+set firewall ipv4 name WAN-to-LAN rule 1 description "Allow coming back from WAN to LAN"
+set firewall ipv4 name LAN-to-WAN rule 1 action accept
+set firewall ipv4 name LAN-to-WAN rule 1 state established
+set firewall ipv4 name LAN-to-WAN rule 1 state related
+```
+
+## Configure LAN to DMZ Firewall
+
+```
+set firewall ipv4 name LAN-to-DMZ rule 20 description "Allow port 80 from LAN to web01-rune"
+set firewall ipv4 name LAN-to-DMZ rule 20 action accept
+set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.3
+set firewall ipv4 name LAN-to-DMZ rule 20 destination port 80
+set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
+```
+<img width="553" height="102" alt="image" src="https://github.com/user-attachments/assets/3de5e8f8-30cc-4f13-95cd-05ed8e90574f" />
+
+```
+set firewall ipv4 name LAN-to-DMZ rule 21 description "Allow port 22 from mgmt01 to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 21 action accept
+set firewall ipv4 name LAN-to-DMZ rule 21 source address 172.16.150.10
+set firewall ipv4 name LAN-to-DMZ rule 21 destination port 22
+set firewall ipv4 name LAN-to-DMZ rule 21 protocol tcp
+```
+
+<img width="555" height="148" alt="image" src="https://github.com/user-attachments/assets/599a5af0-6bf2-42f3-81bf-a95557b9f7c7" />
+
+
+## DMZ to LAN Firewall
+
+```
+set firewall ipv4 name DMZ-to-LAN rule 1 description "Allow traffic back from DMZ to LAN"
+set firewall ipv4 name DMZ-to-LAN rule 1 action accept
+set firewall ipv4 name DMZ-to-LAN rule 1 state established
+set firewall ipv4 name DMZ-to-LAN rule 1 state related
+```
+
+<img width="542" height="83" alt="image" src="https://github.com/user-attachments/assets/bc44bf35-3be7-4ab6-a390-4753ff01af2d" />
+
 
