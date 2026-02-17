@@ -159,7 +159,7 @@ set firewall ipv4 name LAN-to-WAN rule 1 state related
 ## Configure LAN to DMZ Firewall
 
 ```
-set firewall ipv4 name LAN-to-DMZ rule 20 description "Allow port 80 from LAN to web01-rune"
+set firewall ipv4 name LAN-to-DMZ rule 20 description "Allow port 80 from LAN to web01"
 set firewall ipv4 name LAN-to-DMZ rule 20 action accept
 set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.3
 set firewall ipv4 name LAN-to-DMZ rule 20 destination port 80
