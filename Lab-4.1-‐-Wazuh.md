@@ -6,6 +6,8 @@
 
 * log into the web interface via https://172.16.200.10 using the credentials that were given
 
+7nb?14y3H.sKdjzcFnV0gVt0WLBj9DCd
+
 <img width="1293" height="654" alt="image" src="https://github.com/user-attachments/assets/97c3e555-dd40-4c50-8567-1eac8d8e4af5" />
 
 * go to the groups screen 
