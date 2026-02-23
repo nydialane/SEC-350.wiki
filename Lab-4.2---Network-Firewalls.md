@@ -215,7 +215,7 @@ set firewall zone LAN from MGMT firewall name MGMT-to-LAN
 * allow 1514,1515 tcp from LAN to wazuh
 
 ```
-set firewall ipv4 name LAN-to-MGMT rule 10 description "Allow 1514,1515/tcp from LAN to wazuh-rune"
+set firewall ipv4 name LAN-to-MGMT rule 10 description "Allow 1514,1515/tcp from LAN to wazuh"
 set firewall ipv4 name LAN-to-MGMT rule 10 action accept
 set firewall ipv4 name LAN-to-WAN rule 10 destination address 172.16.200.10
 set firewall ipv4 name LAN-to-WAN rule 10 destination port 1514-1515
@@ -224,7 +224,7 @@ set firewall ipv4 name LAN-to-WAN rule 10 protocol tcp
 * allow 443/tcp from mgmt01 to wazuh
 
 ```
-set firewall ipv4 name LAN-to-MGMT rule 20 description "Allow 443/tcp from mgmt01-rune to wazuh-rune"
+set firewall ipv4 name LAN-to-MGMT rule 20 description "Allow 443/tcp from mgmt01 to wazuh"
 set firewall ipv4 name LAN-to-MGMT rule 20 action accept
 set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
 set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
@@ -234,7 +234,7 @@ set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
 * allow 22/tcp from mgmt01 to wazuh
 
 ```
-set firewall ipv4 name LAN-to-MGMT rule 30 description "Allow 22/tcp from mgmt01-rune to wazuh-rune"
+set firewall ipv4 name LAN-to-MGMT rule 30 description "Allow 22/tcp from mgmt01 to wazuh"
 set firewall ipv4 name LAN-to-MGMT rule 30 action accept
 set firewall ipv4 name LAN-to-MGMT rule 30 destination address 172.16.200.10
 set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
