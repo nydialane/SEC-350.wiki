@@ -52,3 +52,9 @@ sudo systemctl daemon-reload
 sudo systemctl start wazuh-agent
 sudo systemctl status wazuh-agent
 ```
+
+
+* Create a security event by attempting to ssh into web01 with wrong user and failed password
+
+<img width="1275" height="797" alt="image" src="https://github.com/user-attachments/assets/89d034bd-7018-455b-9e1e-7b845578cc2f" />
+
