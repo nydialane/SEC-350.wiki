@@ -298,5 +298,12 @@ set firewall ipv4 name MGMT-to-LAN rule 1 state related
 
 <img width="645" height="95" alt="image" src="https://github.com/user-attachments/assets/ef982f8b-7777-4100-9c46-0bf2670877dc" />
 
+### Testing
+
+If you do this right, you should be able to connect from mgmt02 to the DMZ like so:
+
+* wget to web01
+* ping to mgmt01
+* ping outside will fail because you didn't explicitly allow MGMT to go anywhere but LAN and DMZ
 
 
