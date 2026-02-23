@@ -249,6 +249,9 @@ set firewall ipv4 name LAN-to-MGMT rule 30 destination port 22
 set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
 ```
 
+<img width="601" height="200" alt="image" src="https://github.com/user-attachments/assets/a60a84a1-3ba7-4fdc-93db-21bb1aa06c84" />
+
+
 * allow established traffic back through related firewall
 
 ```
