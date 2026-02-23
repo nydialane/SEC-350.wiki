@@ -272,6 +272,10 @@ set firewall ipv4 name LAN-to-MGMT rule 1 state related
 set firewall ipv4 name MGMT-to-LAN rule 10 description "Allow MGMT to LAN all connections"
 set firewall ipv4 name  MGMT-to-LAN rule 10 action accept
 ```
+
+<img width="597" height="64" alt="image" src="https://github.com/user-attachments/assets/481adc21-b30c-4a46-aad4-c980c43c9e9f" />
+
+
 * allows initiation from MGMT any connection to the DMZ
 
 ```
@@ -280,12 +284,19 @@ set firewall ipv4 name  MGMT-to-LAN rule 20 action accept
 set firewall name MGMT-to-LAN rule 20 destination address '172.16.50.0/29'
 ```
 
-* allow established traffic back through related firewall
+<img width="596" height="113" alt="image" src="https://github.com/user-attachments/assets/33014a5b-1d62-4c17-954f-749143c0e4b6" />
 
+
+* allow established traffic back through related firewall
 
 ```
 set firewall ipv4 name MGMT-to-LAN rule 1 description "Allow any established traffic back through from MGMT to LAN"
 set firewall ipv4 name MGMT-to-LAN rule 1 action accept
 set firewall ipv4 name MGMT-to-LAN rule 1 state established
+set firewall ipv4 name MGMT-to-LAN rule 1 state related
 ```
+
+<img width="645" height="95" alt="image" src="https://github.com/user-attachments/assets/ef982f8b-7777-4100-9c46-0bf2670877dc" />
+
+
 
