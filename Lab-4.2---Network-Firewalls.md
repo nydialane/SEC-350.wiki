@@ -189,4 +189,8 @@ set firewall ipv4 name DMZ-to-LAN rule 1 state related
 
 <img width="542" height="83" alt="image" src="https://github.com/user-attachments/assets/bc44bf35-3be7-4ab6-a390-4753ff01af2d" />
 
+*  ssh into web01 from using the username testwazuhafterfirewall until the session is closed by web01. This is what the related security event in wazuh, after fw1 was configured, should look like:
+
+<img width="1264" height="744" alt="image" src="https://github.com/user-attachments/assets/1d5f872a-fe6a-45dc-95f5-fdc6e1aa4758" />
+
 
