@@ -221,6 +221,9 @@ set firewall ipv4 name LAN-to-WAN rule 10 destination address 172.16.200.10
 set firewall ipv4 name LAN-to-WAN rule 10 destination port 1514-1515
 set firewall ipv4 name LAN-to-WAN rule 10 protocol tcp
 ```
+
+<img width="607" height="147" alt="image" src="https://github.com/user-attachments/assets/b93b6b38-7d09-47ea-aa45-7f2f1bacb869" />
+
 * allow 443/tcp from mgmt01 to wazuh
 
 ```
