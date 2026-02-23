@@ -234,6 +234,10 @@ set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
 set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443
 set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
 ```
+
+<img width="610" height="199" alt="image" src="https://github.com/user-attachments/assets/f75e5d5e-7f8c-4a35-ad7b-aca28a7991ec" />
+
+
 * allow 22/tcp from mgmt01 to wazuh
 
 ```
