@@ -258,7 +258,11 @@ set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
 set firewall ipv4 name LAN-to-MGMT rule 1 description "Allow any established traffic ack through from LAN to MGMT"
 set firewall ipv4 name LAN-to-MGMT rule 1 action accept
 set firewall ipv4 name LAN-to-MGMT rule 1 state established
+set firewall ipv4 name LAN-to-MGMT rule 1 state related
 ```
+
+<img width="638" height="101" alt="image" src="https://github.com/user-attachments/assets/7e1218d9-334b-4a73-b4f6-3316b1457dcf" />
+
 
 ### MGMT-to-LAN
 
