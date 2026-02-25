@@ -2,6 +2,8 @@
 
 ## WAN-to-DMZ
 
+on fw01:
+
  * allow established connections from DMZ to WAN
 
 ```
