@@ -54,8 +54,18 @@ sudo httpd -M | grep security2
 
 ## PHP webshell
 
-* via web01
 * put rule 999 back up
+* via web01
+
+```
+sudo dnf update
+sudo dnf install net-tools
+```
+
+
+
+
+
 
 
 
