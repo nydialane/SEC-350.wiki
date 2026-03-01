@@ -44,9 +44,18 @@ sudo systemctl restart httpd
 sudo httpd -M | grep security2
 ```
 
-
 <img width="957" height="71" alt="image" src="https://github.com/user-attachments/assets/bccf3cb5-bed0-4f5e-ba33-50ecab356597" />
 
+
+* check connectivity between rw01 and web01
+
+<img width="344" height="144" alt="image" src="https://github.com/user-attachments/assets/ddb9a569-7272-4b36-803a-53e83fe5a6e3" />
+
+
+## PHP webshell
+
+* via web01
+* put rule 999 back up
 
 
 
