@@ -27,3 +27,22 @@ set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.3
 
 ` sudo dnf install mod_security mod_security_crs php php-common php-opcache php-cli php-gd php-curl php-mysqlnd -y `
 
+* on fw01, delete the rule 999
+
+```delete firewall ipv4 name DMZ-to-WAN rule 999
+commit 
+save```
+
+<img width="498" height="162" alt="image" src="https://github.com/user-attachments/assets/8c470b6f-4434-450f-a327-e68d9c0b4a53" />
+
+* on web01, restart httpd and check that mod sec was installed
+
+```sudo systemctl restart httpd
+sudo httpd -M | grep security2```
+
+
+<img width="957" height="71" alt="image" src="https://github.com/user-attachments/assets/bccf3cb5-bed0-4f5e-ba33-50ecab356597" />
+
+
+
+
