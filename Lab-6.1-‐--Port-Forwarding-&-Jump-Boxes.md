@@ -75,3 +75,22 @@ set nat destination rule 10 translation port 80
 
 ## Key Generation on rw01
 
+* make a directory
+
+`mkdir keys`
+
+* generate key
+
+`ssh-keygen -t ed25519 -f ~/keys/jump_access_key -C "rw01-to-jump access key"`
+
+* add to ssh-agent
+
+```
+eval "$(ssh-agent -s)"
+ssh-add jump_access_key
+```
+
+<img width="406" height="83" alt="image" src="https://github.com/user-attachments/assets/8a241b10-cf3d-40cf-b992-9a1f6ce3f95f" />
+
+
+
