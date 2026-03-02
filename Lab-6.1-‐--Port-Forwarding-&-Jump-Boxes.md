@@ -67,8 +67,11 @@ set nat destination rule 10 translation port 80
 
 ## Firewalls and SSH
 
-* Adjust the firewall rules from LAN-TO-DMZ  such that mgmt01 can ssh into any server on the DMZ
-
-
+* make sure all devices on the DMZ can be accessed via SSH from mgmt01
 
 * Make sure that fw01 is only listening for SSH on the LAN interface (172.16.150.2) and not on all interfaces (0.0.0.0/0)
+
+`set service ssh listen-address 172.16.150.2`
+
+## Key Generation on rw01
+
