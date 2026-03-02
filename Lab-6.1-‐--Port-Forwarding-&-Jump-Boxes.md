@@ -19,7 +19,7 @@
 
 
 ```
-set nat destination rule 10 description "HTTP -> WEB01 NAT"
+set nat destination rule 10 description "HTTP -> WEB01"
 set nat destination rule 10 destination port 80
 set nat destination rule 10 inbound-interface name eth0
 set nat destination rule 10 protocol tcp
