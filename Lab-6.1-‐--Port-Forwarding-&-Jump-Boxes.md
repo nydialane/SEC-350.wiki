@@ -27,3 +27,48 @@ set nat destination rule 10 translation address 172.16.50.3
 set nat destination rule 10 translation port 80
 ```
 
+<img width="436" height="234" alt="image" src="https://github.com/user-attachments/assets/165fc94d-f29b-45c1-a7c6-1c3c461d59dd" />
+
+* curl to fw01's eth0 interface's IP address on rw01
+
+`curl http://10.0.17.124`
+
+<img width="349" height="95" alt="image" src="https://github.com/user-attachments/assets/156fbcf3-0f35-4207-9071-27bff479399f" />
+
+## The Jump Box
+
+* add jump to DMZ on interface
+
+<img width="1030" height="396" alt="image" src="https://github.com/user-attachments/assets/62ca360b-af87-402c-8cbd-d82b094059a2" />
+
+* create new user 
+
+`sudo adduser nydia`
+
+* set hostname
+
+`sudo hostnamectl set-hostname jump-nydia`
+
+`sudo vi /etc/hosts`
+
+<img width="186" height="50" alt="image" src="https://github.com/user-attachments/assets/b98c6b07-6b8c-4158-9b4a-27eddbcee975" />
+
+* set IP via netplan
+
+`sudo vi /etc/netplan/50-cloud-init.yaml`
+
+<img width="260" height="225" alt="image" src="https://github.com/user-attachments/assets/fc0210e6-e6d6-4e14-994f-25dfe800a6c0" />
+
+`sudo netplan apply`
+
+* check set up
+
+<img width="809" height="325" alt="image" src="https://github.com/user-attachments/assets/9dd63edc-fc13-40df-a97d-9d5c1ce4d9e0" />
+
+## Firewalls and SSH
+
+* Adjust the firewall rules from LAN-TO-DMZ  such that mgmt01 can ssh into any server on the DMZ
+
+
+
+* Make sure that fw01 is only listening for SSH on the LAN interface (172.16.150.2) and not on all interfaces (0.0.0.0/0)
