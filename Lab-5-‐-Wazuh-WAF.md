@@ -88,5 +88,18 @@ in that file import:
 
 * access on rw01 via 172.16.50.3/shell.php
 
+* I was unable to get this to work but was given permission to skip
+
+* check the apache logs on web01
+
+`sudo cat /var/log/httpd/error_log | grep /etc/passwd`
+
+<img width="1269" height="790" alt="image" src="https://github.com/user-attachments/assets/5d37e6ab-6b8c-497b-b85c-14fccb3091ad" />
+
+* access Wazuh via mgmt01 at http://172.16.200.10 to find the events
+
+<img width="1139" height="595" alt="image" src="https://github.com/user-attachments/assets/2f19b29b-9dc5-42ed-a8fd-5a16d8bc17ec" />
+
+
 
 
