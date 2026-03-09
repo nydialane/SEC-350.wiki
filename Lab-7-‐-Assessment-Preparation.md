@@ -149,3 +149,46 @@ netsh winsock reset
 
 > [!WARNING]
 > revert both wks01 and jump to snapshot!
+
+
+## Traveler is a Windows System
+
+Create a keypair using powershell or putty, and make sure you can adjust jumps authorized_keys file to use your new windows public key.
+
+* generate powershell key
+
+`ssh-keygen -t ed25519 -f C:\Users\champuser\.ssh\wazuh_access_key -C "mgmt02-to-wazuh key"`
+
+* add key to the SSH agent
+
+```
+sc.exe config ssh-agent start= demand
+sc.exe start ssh-agent
+sc.exe query ssh-agent
+ssh-add C:\Users\nydia\.ssh\wazuh_access_key.pub
+```
+
+* copy the key
+
+```
+ssh nydia@172.16.200.10
+mkdir .ssh
+cd .ssh
+nano authorized_keys
+```
+
+* paste the key in the file
+
+<img width="737" height="64" alt="image" src="https://github.com/user-attachments/assets/67dfa426-9281-4d3d-a381-7210466c94ac" />
+
+* connect!
+
+`ssh nydia@172.16.200.10`
+
+or
+
+`ssh -i C:\Users\nydia\.ssh\wazuh_access_key nydia@172.16.200.10`
+
+<img width="622" height="481" alt="image" src="https://github.com/user-attachments/assets/0d7d8db9-3a15-41c7-9961-30af3fa8d29a" />
+
+
