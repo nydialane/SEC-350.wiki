@@ -1,8 +1,18 @@
-SOME OF MY DEVICES ARE BEING BLOWN UP!
+> [!WARNING]
+> SOME OF MY DEVICES ARE BEING BLOWN UP!
+> * rw01
+> * fw01
+> * web01
 
-* rw01
-* fw01
-* web01
+
+***
+
+> [!NOTE]
+> * There will be a 3-zone network to configure that consists of:
+> * traveler. A WAN based road warrior user running Windows (this replaces the linux rw01)
+> * edge01.  A vyOS Firewall with three interfaces (WAN, DMZ, LAN).  You will need to add an interface using vCenter. (this replaces fw01)
+> * nginx01.  A DMZ based nginx web server running Ubuntu (this replaces web01 and apache)
+> * dhcp01.  A LAN based dhcp server running Ubuntu
 
 
 ## fw01 configuration Backup
