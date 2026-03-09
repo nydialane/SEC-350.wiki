@@ -100,3 +100,48 @@ Using a [guide](https://medium.com/@sydasif78/setting-up-a-dhcp-server-on-ubuntu
 
 * checkout the new address
 
+<img width="554" height="230" alt="image" src="https://github.com/user-attachments/assets/376b5a98-4e57-4732-bb04-49e83b803009" />
+
+* add jump's hardware network device on proxmox to LAN
+
+```
+sudo apt install isc-dhcp-server
+sudo systemctl status isc-dhcp-server
+```
+
+* it was not working for me so I continued with config
+
+`sudo nano /etc/dhcp/dhcpd.conf`
+
+* add this info
+
+<img width="410" height="228" alt="image" src="https://github.com/user-attachments/assets/87ec1eae-d898-449d-8581-2758db7efa58" />
+
+`sudo nano /etc/default/isc-dhcp-server`
+
+<img width="625" height="326" alt="image" src="https://github.com/user-attachments/assets/8291d53b-4d24-4d33-ae86-4781ad7030f6" />
+
+```
+sudo systemctl enable isc-dhcp-server
+sudo systemctl start isc-dhcp-server
+sudo systemctl status isc-dhcp-server
+```
+
+<img width="930" height="387" alt="image" src="https://github.com/user-attachments/assets/27ad956b-c355-4d84-86e4-d891b246a228" />
+
+* on wks01, change the network settings to get an IP automatically
+
+<img width="396" height="449" alt="image" src="https://github.com/user-attachments/assets/5f211547-3333-4390-8912-bdd9269b6bf5" />
+
+* then run 
+
+```
+netsh int ip reset 
+netsh winsock reset
+```
+
+* restart the computer
+
+* check the new configuration
+
+<img width="637" height="675" alt="image" src="https://github.com/user-attachments/assets/36e9677e-8ed6-4cdd-b548-9b81de408cce" />
