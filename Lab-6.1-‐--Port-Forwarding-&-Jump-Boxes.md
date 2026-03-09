@@ -143,6 +143,31 @@ save
 ```
 <img width="421" height="209" alt="image" src="https://github.com/user-attachments/assets/d15977e9-0ed5-4ad2-aa1b-21251c5c52e4" />
 
+* create rule for WAN-TO-DMZ to allow SSH from WAN into jump
+
+```
+set firewall ipv4 name WAN-to-DMZ rule 20 description "Allow SSH from WAN to jump"
+set firewall ipv4 name WAN-to-DMZ rule 20 action accept
+set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
+set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
+```
+
+<img width="557" height="181" alt="image" src="https://github.com/user-attachments/assets/d6348a58-4fbc-4e2b-98bf-ca1b79f07257" />
+
+[!WARNING] DO NOT PUT ESTABLISHED/RELATED INTO THIS RULE, IT WILL BLOCK THINGS
+
+* check that established connections are allowed back
+
+<img width="495" height="170" alt="image" src="https://github.com/user-attachments/assets/65faa75d-bd13-4e6a-846f-51632f2d5d07" />
+
+
+* test on rw01
+
+`ssh -i jump_access_key.pub 10.0.17.124`
+
+<img width="835" height="581" alt="image" src="https://github.com/user-attachments/assets/7da1b4f8-7a0f-4e94-b70f-e6ec1ec7bdd7" />
+
 
 
 
