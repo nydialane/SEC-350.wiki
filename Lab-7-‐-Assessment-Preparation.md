@@ -82,7 +82,21 @@ set firewall ipv4 name LAN-to-DMZ rule 30 protocol tcp
 
 ## Ubuntu DHCP Server
 
-> [!NOTE]
-> Move jump to LAN, change the IP to something else and see if you can get wks01 to use dhcp services for IP, Netmask, Gateway and DNS settings.  Make sure to reset wks01 to static. 
+Move jump to LAN, change the IP to something else and see if you can get wks01 to use dhcp services for IP, Netmask, Gateway and DNS settings.  Make sure to reset wks01 to static. 
 
+Using a [guide](https://medium.com/@sydasif78/setting-up-a-dhcp-server-on-ubuntu-a-guide-for-network-engineer-d620c5d7afb2), configure the dhcp server on ubuntu
+
+* put jump on the LAN 
+
+`sudo nano /etc/netplan/50-cloud-init.yaml`
+
+* change the addresses
+
+<img width="253" height="221" alt="image" src="https://github.com/user-attachments/assets/77e2c56c-5757-4027-afb5-de3fff3d8116" /> ---> 
+<img width="270" height="221" alt="image" src="https://github.com/user-attachments/assets/063f7fd7-8fda-48fc-aaa4-225723bf502a" />
+
+
+`sudo netplan apply`
+
+* checkout the new address
 
