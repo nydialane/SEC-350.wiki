@@ -155,7 +155,8 @@ set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
 
 <img width="557" height="181" alt="image" src="https://github.com/user-attachments/assets/d6348a58-4fbc-4e2b-98bf-ca1b79f07257" />
 
-[!WARNING] DO NOT PUT ESTABLISHED/RELATED INTO THIS RULE, IT WILL BLOCK THINGS
+> [!WARNING]
+> DO NOT PUT ESTABLISHED/RELATED INTO THIS RULE, IT WILL BLOCK THINGS
 
 * check that established connections are allowed back
 
