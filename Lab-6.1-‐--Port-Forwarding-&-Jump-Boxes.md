@@ -202,7 +202,36 @@ usermod -aG sudo nydia-adm
 
 ```
 wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.7.5-1_amd64.deb
-
 scp wazuh-agent_4.7.5-1_amd64.deb nydia-adm@172.16.50.4:/home/nydia-adm/
+```
+
+<img width="1242" height="362" alt="image" src="https://github.com/user-attachments/assets/860b7543-ea44-4b67-87da-1dca3c5bb19c" />
+
+
+* from jump signed in as nydia-adm
 
 ```
+sudo dpkg -i wazuh-agent_4.7.5-1_amd64.deb
+sudo apt-get install -f
+sudo nano /var/ossec/etc/ossec.conf
+```
+
+* add our manager address
+
+<img width="301" height="118" alt="image" src="https://github.com/user-attachments/assets/c1f8ae71-79c7-4c50-b573-216249ab5dbc" />
+
+<img width="317" height="120" alt="image" src="https://github.com/user-attachments/assets/188e1b59-ad70-46ec-ad9b-98716403203e" />
+
+```
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
+sudo systemctl status wazuh-agent
+```
+
+<img width="875" height="208" alt="image" src="https://github.com/user-attachments/assets/da562bd5-0313-4da9-bafa-c1237305aa73" />
+
+
+* our jump box is now successfully registered with wazuh
+
+<img width="1163" height="624" alt="image" src="https://github.com/user-attachments/assets/91732d25-e07b-422e-baa2-5f7334376803" />
+
