@@ -117,4 +117,33 @@ ssh-add jump_access_key
 
 * paste the results of the cat from before
 
-<img width="1056" height="45" alt="image" src="https://github.com/user-attachments/assets/03ecc455-f53f-4310-b155-7b37c0a22624" />
+* set correct permissions
+
+`sudo chmod 600 /home/champuser/ssh/authorized_keys`
+
+* on rw01, edit the /etc/ssh/sshd_config file
+
+<img width="149" height="84" alt="image" src="https://github.com/user-attachments/assets/5cf90b17-e981-4607-84e4-4bc0040fe71f" />
+
+<img width="218" height="52" alt="image" src="https://github.com/user-attachments/assets/86e6c28f-e6a0-4c7d-9b07-226bbbdee3eb" />
+
+### Open port for jump
+
+* on fw01, make a port forward to jump
+
+```
+set nat destination rule 20 description "SSH -> JUMP NAT"
+set nat destination rule 20 destination port 22
+set nat destination rule 2 inbound-interface name eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation port 22
+commit
+save
+```
+<img width="421" height="209" alt="image" src="https://github.com/user-attachments/assets/d15977e9-0ed5-4ad2-aa1b-21251c5c52e4" />
+
+
+
+
+
