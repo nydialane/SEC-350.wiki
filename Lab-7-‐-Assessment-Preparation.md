@@ -14,3 +14,8 @@ show configuration commands | grep -v "syslog global\|ntp\|login\|console\|confi
 commit
 save
 ```
+
+* on mgmt01
+
+`scp nydia@172.16.150.2:/config/fw01-config-preassessment.txt .`
+
