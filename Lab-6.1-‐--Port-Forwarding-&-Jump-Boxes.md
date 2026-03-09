@@ -235,3 +235,6 @@ sudo systemctl status wazuh-agent
 
 <img width="1163" height="624" alt="image" src="https://github.com/user-attachments/assets/91732d25-e07b-422e-baa2-5f7334376803" />
 
+## Network Diagram
+
+<img width="900" height="748" alt="image" src="https://github.com/user-attachments/assets/b279d188-7d5a-46af-8c83-b3f60c7fd923" />
