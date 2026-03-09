@@ -19,3 +19,7 @@ save
 
 `scp nydia@172.16.150.2:/config/fw01-config-preassessment.txt .`
 
+
+The final config file can be found here:
+
+[fw01-config-preassessment.txt](https://github.com/nydialane/SEC-350/blob/main/fw01-config-preassessment.txt)
