@@ -37,10 +37,46 @@ The final config file can be found here:
 
 ## Nginx Web Server
 
-* add temporary rule for software downloads
+* add temporary rule for software downloads via fw01
 
 ```
 set firewall ipv4 name DMZ-to-WAN rule 999 description "Temp rule for software updates"
 set firewall ipv4 name DMZ-to-WAN rule 999 action accept
 set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.4
 ```
+
+* on jump
+
+```
+sudo apt update
+sudo apt install nginx
+cd /var/www/html
+sudo nano index.nginx-debian.html
+```
+
+* edit the file for the website:
+
+<img width="765" height="155" alt="image" src="https://github.com/user-attachments/assets/59fb6030-2240-497e-8197-55fe47a97adc" />
+
+* on fw01
+
+* remove temp rule 
+
+`delete firewall ipv4 name DMZ-to-WAN rule 999`
+
+* allow port 80 on jump
+
+```
+set firewall ipv4 name LAN-to-DMZ rule 30 description "Allow port 80 from LAN->jump"
+set firewall ipv4 name LAN-to-DMZ rule 30 action accept
+set firewall ipv4 name LAN-to-DMZ rule 30 destination address 172.16.50.4
+set firewall ipv4 name LAN-to-DMZ rule 30 destination port 80
+set firewall ipv4 name LAN-to-DMZ rule 30 protocol tcp
+```
+
+<img width="548" height="146" alt="image" src="https://github.com/user-attachments/assets/ca25a2bd-b93b-4490-9192-bb27271dd477" />
+
+* connect on mgmt01
+
+<img width="559" height="141" alt="image" src="https://github.com/user-attachments/assets/af06f429-4a09-4ede-acef-9a9d50e09d2d" />
+
