@@ -169,7 +169,40 @@ set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp
 
 <img width="835" height="581" alt="image" src="https://github.com/user-attachments/assets/7da1b4f8-7a0f-4e94-b70f-e6ec1ec7bdd7" />
 
+* thats not working correctly...
+
+* messed up early with the storage of the key on jump. fix by
+
+```
+mv /home/champuser/ssh /home/champuser/.ssh
+chown -R champuser:champuser /home/champuser/.ssh
+chmod 700 /home/champuser/.ssh
+chmod 600 /home/champuser/.ssh/authorized_keys
+```
+
+* now it works!
+
+<img width="841" height="492" alt="image" src="https://github.com/user-attachments/assets/ca442895-e5e8-4953-adab-609b51d8a251" />
 
 
+## Create an account for the internal admin
+
+```
+adduser nydia-jump
+adduser nydia-adm
+usermod -aG sudo nydia-adm
+```
+
+<img width="604" height="73" alt="image" src="https://github.com/user-attachments/assets/4a42b608-7ebe-427c-a47a-72106040e2c6" />
 
 
+## Wazuh agent on Jump
+
+* from mgmt01
+
+```
+wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.7.5-1_amd64.deb
+
+scp wazuh-agent_4.7.5-1_amd64.deb nydia-adm@172.16.50.4:/home/nydia-adm/
+
+```
