@@ -10,7 +10,7 @@ SOME OF MY DEVICES ARE BEING BLOWN UP!
 * add the info to a file on fw01
 
 ```
-show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" > /config/fw01-config-1.txt
+show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" > /config/fw01-config-preassessment.txt
 commit
 save
 ```
