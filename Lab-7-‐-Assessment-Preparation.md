@@ -145,3 +145,7 @@ netsh winsock reset
 * check the new configuration
 
 <img width="637" height="675" alt="image" src="https://github.com/user-attachments/assets/36e9677e-8ed6-4cdd-b548-9b81de408cce" />
+
+
+> [!WARNING]
+> revert both wks01 and jump to snapshot!
