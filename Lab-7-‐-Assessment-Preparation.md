@@ -80,3 +80,9 @@ set firewall ipv4 name LAN-to-DMZ rule 30 protocol tcp
 
 <img width="559" height="141" alt="image" src="https://github.com/user-attachments/assets/af06f429-4a09-4ede-acef-9a9d50e09d2d" />
 
+## Ubuntu DHCP Server
+
+> [!NOTE]
+> Move jump to LAN, change the IP to something else and see if you can get wks01 to use dhcp services for IP, Netmask, Gateway and DNS settings.  Make sure to reset wks01 to static. 
+
+
