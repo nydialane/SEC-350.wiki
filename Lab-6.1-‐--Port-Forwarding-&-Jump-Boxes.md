@@ -93,4 +93,28 @@ ssh-add jump_access_key
 <img width="406" height="83" alt="image" src="https://github.com/user-attachments/assets/8a241b10-cf3d-40cf-b992-9a1f6ce3f95f" />
 
 
+## Passwordless User on jump
 
+* how to make passwordless user 
+
+* from chrome remote desktop connection on MGMT
+
+*ssh into rw01
+
+`ssh champuser@10.0.17.24`
+
+`cat jump_access_key.pub`
+
+* copy everything and exit ssh session
+
+* ssh into jump box
+
+`ssh champuser@172.16.50.4`
+
+`mkdir ssh`
+
+`nano authorized_keys`
+
+* paste the results of the cat from before
+
+<img width="1056" height="45" alt="image" src="https://github.com/user-attachments/assets/03ecc455-f53f-4310-b155-7b37c0a22624" />
