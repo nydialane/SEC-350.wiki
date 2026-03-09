@@ -33,3 +33,14 @@ save
 The final config file can be found here:
 
 [fw01-config-preassessment.txt](https://github.com/nydialane/SEC-350/blob/main/fw01-config-preassessment.txt)
+
+
+## Nginx Web Server
+
+* add temporary rule for software downloads
+
+```
+set firewall ipv4 name DMZ-to-WAN rule 999 description "Temp rule for software updates"
+set firewall ipv4 name DMZ-to-WAN rule 999 action accept
+set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.4
+```
