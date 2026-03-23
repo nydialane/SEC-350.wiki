@@ -1,4 +1,4 @@
-### Enable RDP on mgmt02
+## Enable RDP on mgmt02
 
 * open server manager and navigate to local server tab
 
@@ -12,15 +12,17 @@
 
 <img width="1013" height="519" alt="image" src="https://github.com/user-attachments/assets/9437a831-0c28-49de-875b-037fa4a43815" />
 
-### named admin user
+## named admin user
 
 <img width="236" height="309" alt="image" src="https://github.com/user-attachments/assets/2b726022-ec1e-4b5e-aa5f-d625c1d65150" />
 
-### Create the DMZ->LAN and LAN->MGMT rules necessary for RDP to connect to mgmt02
+## Create the DMZ->LAN and LAN->MGMT rules necessary for RDP to connect to mgmt02
 
 * On edge01 
 
-* DMZ to LAN
+### DMZ to LAN
+
+* On edge01 
 
 ```
 set firewall ipv4 name DMZ-to-LAN rule 20 action 'accept'
@@ -38,10 +40,9 @@ set firewall ipv4 name DMZ-to-LAN rule 21 destination port '3389'
 set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
 ```
 
+### LAN to MGMT
+
 * On fw-mgmt 
-
-* LAN to MGMT
-
 ```
 set firewall ipv4 name LAN-to-MGMT rule 20 action 'accept'
 set firewall ipv4 name LAN-to-MGMT rule 20 description 'RDP DMZ to mgmt02'
