@@ -1,0 +1,22 @@
+### Enable RDP on mgmt02
+
+* open server manager and navigate to local server tab
+
+<img width="1028" height="507" alt="image" src="https://github.com/user-attachments/assets/c1689c63-4abc-4fae-ba80-fc116d638d27" />
+
+* enable RDP
+
+<img width="399" height="466" alt="image" src="https://github.com/user-attachments/assets/0fce841e-9d34-4d96-be92-9df4822fec2d" />
+
+* nice...
+
+<img width="1013" height="519" alt="image" src="https://github.com/user-attachments/assets/9437a831-0c28-49de-875b-037fa4a43815" />
+
+### named admin user
+
+<img width="236" height="309" alt="image" src="https://github.com/user-attachments/assets/2b726022-ec1e-4b5e-aa5f-d625c1d65150" />
+
+### Create the DMZ->LAN and LAN->MGMT rules necessary for RDP to connect to mgmt02
+
+
+
