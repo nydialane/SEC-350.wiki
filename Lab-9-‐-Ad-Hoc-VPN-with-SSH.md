@@ -70,10 +70,6 @@ set firewall ipv4 name DMZ-to-LAN rule 21 destination port '3389'
 set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
 ```
 
-
-```
-configure
-
 * Existing: WAN:22 → jump
 
 ```
