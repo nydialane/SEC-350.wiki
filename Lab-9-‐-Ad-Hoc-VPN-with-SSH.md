@@ -69,3 +69,39 @@ set firewall ipv4 name DMZ-to-LAN rule 21 destination address '172.16.150.3'
 set firewall ipv4 name DMZ-to-LAN rule 21 destination port '3389'
 set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
 ```
+
+
+```
+configure
+
+* Existing: WAN:22 → jump
+
+```
+set nat destination rule 20 description 'SSH to JUMP NAT'
+set nat destination rule 20 destination port '22'
+set nat destination rule 20 inbound-interface 'eth0'
+set nat destination rule 20 protocol 'tcp'
+set nat destination rule 20 translation address '172.16.50.4'
+set nat destination rule 20 translation port '22'
+```
+
+* New: WAN:2222 → nginx  
+
+```
+set nat destination rule 30 description 'SSH to NGINX NAT'
+set nat destination rule 30 destination port '2222'
+set nat destination rule 30 inbound-interface 'eth0'
+set nat destination rule 30 protocol 'tcp'
+set nat destination rule 30 translation address '172.16.50.3'
+set nat destination rule 30 translation port '22'
+```
+
+* Firewall rule for new nginx SSH
+
+```
+set firewall ipv4 name WAN-to-DMZ rule 30 action 'accept'
+set firewall ipv4 name WAN-to-DMZ rule 30 description 'Allow SSH from WAN to nginx'
+set firewall ipv4 name WAN-to-DMZ rule 30 destination address '172.16.50.3'
+set firewall ipv4 name WAN-to-DMZ rule 30 destination port '22'
+set firewall ipv4 name WAN-to-DMZ rule 30 protocol 'tcp'
+```
