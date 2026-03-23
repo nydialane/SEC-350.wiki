@@ -101,3 +101,42 @@ set firewall ipv4 name WAN-to-DMZ rule 30 destination address '172.16.50.3'
 set firewall ipv4 name WAN-to-DMZ rule 30 destination port '22'
 set firewall ipv4 name WAN-to-DMZ rule 30 protocol 'tcp'
 ```
+
+
+***
+
+
+
+***
+
+
+
+### On edge01 (DMZ→LAN):
+
+```
+set firewall ipv4 name DMZ-to-LAN rule 20 action 'accept'
+set firewall ipv4 name DMZ-to-LAN rule 20 description 'RDP nginx to fw-mgmt'
+set firewall ipv4 name DMZ-to-LAN rule 20 source address '172.16.50.3'
+set firewall ipv4 name DMZ-to-LAN rule 20 destination address '172.16.150.3'
+set firewall ipv4 name DMZ-to-LAN rule 20 destination port '3389'
+set firewall ipv4 name DMZ-to-LAN rule 20 protocol 'tcp'
+
+set firewall ipv4 name DMZ-to-LAN rule 21 action 'accept'
+set firewall ipv4 name DMZ-to-LAN rule 21 description 'RDP jump to fw-mgmt'
+set firewall ipv4 name DMZ-to-LAN rule 21 source address '172.16.50.4'
+set firewall ipv4 name DMZ-to-LAN rule 21 destination address '172.16.150.3'
+set firewall ipv4 name DMZ-to-LAN rule 21 destination port '3389'
+set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
+```
+
+### On fw-mgmt (LAN→MGMT):
+
+```
+set firewall ipv4 name LAN-to-MGMT rule 20 action 'accept'
+set firewall ipv4 name LAN-to-MGMT rule 20 description 'RDP DMZ to mgmt02'
+set firewall ipv4 name LAN-to-MGMT rule 20 source address '172.16.50.3'
+set firewall ipv4 name LAN-to-MGMT rule 20 source address '172.16.50.4'
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address '172.16.200.11'
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port '3389'
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol 'tcp'
+```
