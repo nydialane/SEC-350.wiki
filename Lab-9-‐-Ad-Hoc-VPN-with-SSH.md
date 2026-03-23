@@ -20,7 +20,7 @@
 
 * On edge01 
 
-### DMZ to LAN
+* DMZ to LAN
 
 ```
 set firewall ipv4 name DMZ-to-LAN rule 20 action 'accept'
@@ -40,7 +40,7 @@ set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
 
 * On fw-mgmt 
 
-### LAN to MGMT
+* LAN to MGMT
 
 ```
 set firewall ipv4 name LAN-to-MGMT rule 20 action 'accept'
