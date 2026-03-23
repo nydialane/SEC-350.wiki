@@ -39,6 +39,17 @@ set firewall ipv4 name DMZ-to-LAN rule 20 protocol 'tcp'
 
 * rule allowing 3389 on LAN to MGMT 
 
+```
+set firewall ipv4 name LAN-to-MGMT rule 20 action 'accept'
+set firewall ipv4 name LAN-to-MGMT rule 20 description 'Allow RDP from DMZ (via LAN) to mgmt02'
+set firewall ipv4 name LAN-to-MGMT rule 20 source address '172.16.50.3'
+set firewall ipv4 name LAN-to-MGMT rule 20 source address '172.16.50.4'
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address '172.16.200.11'
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port '3389'
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol 'tcp'
+```
+
+
 * port 22 allowed from wan to DMZ
 
 * allow 3389 from DMZ to LAN
