@@ -18,5 +18,43 @@
 
 ### Create the DMZ->LAN and LAN->MGMT rules necessary for RDP to connect to mgmt02
 
+* on egde01
+
+* wan to dmz that enabled ssh to jump
+
+```
+set firewall ipv4 name DMZ-to-LAN rule 20 action 'accept'
+set firewall ipv4 name DMZ-to-LAN rule 20 description 'RDP from DMZ hosts to fw-mgmt'
+set firewall ipv4 name DMZ-to-LAN rule 20 source address '172.16.50.3'
+set firewall ipv4 name DMZ-to-LAN rule 20 source address '172.16.50.4'
+set firewall ipv4 name DMZ-to-LAN rule 20 destination address '172.16.150.3'
+set firewall ipv4 name DMZ-to-LAN rule 20 destination port '3389'
+set firewall ipv4 name DMZ-to-LAN rule 20 protocol 'tcp'
+```
+
+* nat detsinatinon rule to forward wan ssh to jump DMZ ip
 
 
+* allow rdp 
+
+* rule allowing 3389 on LAN to MGMT 
+
+* port 22 allowed from wan to DMZ
+
+* allow 3389 from DMZ to LAN
+
+```
+set firewall ipv4 name DMZ-to-LAN rule 20 action 'accept'
+set firewall ipv4 name DMZ-to-LAN rule 20 description 'Allow RDP from nginx to fw-mgmt'
+set firewall ipv4 name DMZ-to-LAN rule 20 source address '172.16.50.3'
+set firewall ipv4 name DMZ-to-LAN rule 20 destination address '172.16.150.3'
+set firewall ipv4 name DMZ-to-LAN rule 20 destination port '3389'
+set firewall ipv4 name DMZ-to-LAN rule 20 protocol 'tcp'
+
+set firewall ipv4 name DMZ-to-LAN rule 21 action 'accept'
+set firewall ipv4 name DMZ-to-LAN rule 21 description 'Allow RDP from jump to fw-mgmt'
+set firewall ipv4 name DMZ-to-LAN rule 21 source address '172.16.50.4'
+set firewall ipv4 name DMZ-to-LAN rule 21 destination address '172.16.150.3'
+set firewall ipv4 name DMZ-to-LAN rule 21 destination port '3389'
+set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
+```
