@@ -31,7 +31,11 @@ set firewall ipv4 name DMZ-to-LAN rule 20 source address '172.16.50.3'
 set firewall ipv4 name DMZ-to-LAN rule 20 destination address '172.16.150.3'
 set firewall ipv4 name DMZ-to-LAN rule 20 destination port '3389'
 set firewall ipv4 name DMZ-to-LAN rule 20 protocol 'tcp'
+```
 
+<img width="567" height="199" alt="image" src="https://github.com/user-attachments/assets/1102d4ef-bd07-435b-b82a-e2db5b6606b6" />
+
+```
 set firewall ipv4 name DMZ-to-LAN rule 21 action 'accept'
 set firewall ipv4 name DMZ-to-LAN rule 21 description 'RDP jump to fw-mgmt'
 set firewall ipv4 name DMZ-to-LAN rule 21 source address '172.16.50.4'
@@ -39,8 +43,6 @@ set firewall ipv4 name DMZ-to-LAN rule 21 destination address '172.16.150.3'
 set firewall ipv4 name DMZ-to-LAN rule 21 destination port '3389'
 set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
 ```
-
-<img width="567" height="199" alt="image" src="https://github.com/user-attachments/assets/1102d4ef-bd07-435b-b82a-e2db5b6606b6" />
 
 ### LAN to MGMT
 
