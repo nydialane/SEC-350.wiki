@@ -40,6 +40,8 @@ set firewall ipv4 name DMZ-to-LAN rule 21 destination port '3389'
 set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
 ```
 
+<img width="567" height="199" alt="image" src="https://github.com/user-attachments/assets/1102d4ef-bd07-435b-b82a-e2db5b6606b6" />
+
 ### LAN to MGMT
 
 * On fw-mgmt 
