@@ -51,11 +51,13 @@ set firewall ipv4 name DMZ-to-LAN rule 21 protocol 'tcp'
 
 * On fw-mgmt 
 ```
-set firewall ipv4 name LAN-to-MGMT rule 20 action 'accept'
-set firewall ipv4 name LAN-to-MGMT rule 20 description 'RDP DMZ to mgmt02'
-set firewall ipv4 name LAN-to-MGMT rule 20 source address '172.16.50.3'
-set firewall ipv4 name LAN-to-MGMT rule 20 source address '172.16.50.4'
-set firewall ipv4 name LAN-to-MGMT rule 20 destination address '172.16.200.11'
-set firewall ipv4 name LAN-to-MGMT rule 20 destination port '3389'
-set firewall ipv4 name LAN-to-MGMT rule 20 protocol 'tcp'
+set firewall ipv4 name LAN-to-MGMT rule 21 action 'accept'
+set firewall ipv4 name LAN-to-MGMT rule 21 description 'RDP DMZ to mgmt02'
+set firewall ipv4 name LAN-to-MGMT rule 21 source address '172.16.50.3'
+set firewall ipv4 name LAN-to-MGMT rule 21 source address '172.16.50.4'
+set firewall ipv4 name LAN-to-MGMT rule 21 destination address '172.16.200.11'
+set firewall ipv4 name LAN-to-MGMT rule 21 destination port '3389'
+set firewall ipv4 name LAN-to-MGMT rule 21 protocol 'tcp'
 ```
+
+<img width="607" height="195" alt="image" src="https://github.com/user-attachments/assets/26c552d0-7f2c-4076-a221-4c869fd99e84" />
