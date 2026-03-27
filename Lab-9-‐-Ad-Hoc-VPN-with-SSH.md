@@ -61,3 +61,27 @@ set firewall ipv4 name LAN-to-MGMT rule 21 protocol 'tcp'
 ```
 
 <img width="607" height="195" alt="image" src="https://github.com/user-attachments/assets/26c552d0-7f2c-4076-a221-4c869fd99e84" />
+
+
+### ssh tings
+
+```
+
+set nat destination rule 30 description 'SSH to NGINX NAT'
+set nat destination rule 30 destination port '2222'
+set nat destination rule 30 inbound-interface name 'eth0'
+set nat destination rule 30 protocol 'tcp'
+set nat destination rule 30 translation address '172.16.50.3'
+set nat destination rule 30 translation port '22'
+```
+<img width="442" height="227" alt="image" src="https://github.com/user-attachments/assets/3d6e311d-b1dc-4b3f-aa9e-2c164453fddd" />
+
+```
+set firewall ipv4 name WAN-to-DMZ rule 30 action 'accept'
+set firewall ipv4 name WAN-to-DMZ rule 30 description 'SSH WAN to nginx'
+set firewall ipv4 name WAN-to-DMZ rule 30 destination address '172.16.50.3'
+set firewall ipv4 name WAN-to-DMZ rule 30 destination port '22'
+set firewall ipv4 name WAN-to-DMZ rule 30 protocol 'tcp'
+```
+
+<img width="562" height="151" alt="image" src="https://github.com/user-attachments/assets/2e9464c8-2399-4341-86a9-bac8d83186e7" />
