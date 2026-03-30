@@ -65,6 +65,7 @@ Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
 
 * open the appropriate ports to allow wks01 to join the domain - TCP: ~ 9 individual ports plus another range - UDP: About 5 individual ports
 
+* on fw-mgmt
 
 ```
 set firewall group port-group AD-JOIN-TCP port 53
@@ -77,13 +78,20 @@ set firewall group port-group AD-JOIN-TCP port 636
 set firewall group port-group AD-JOIN-TCP port 3268
 set firewall group port-group AD-JOIN-TCP port 3269
 set firewall group port-group AD-JOIN-TCP port 49152-65535
+```
 
+<img width="589" height="184" alt="image" src="https://github.com/user-attachments/assets/5b366eb5-876a-4f3d-b9cf-648e492a7fc6" />
+
+```
 set firewall group port-group AD-JOIN-UDP port 53
 set firewall group port-group AD-JOIN-UDP port 88
 set firewall group port-group AD-JOIN-UDP port 123
 set firewall group port-group AD-JOIN-UDP port 389
 set firewall group port-group AD-JOIN-UDP port 464
 ```
+
+<img width="582" height="101" alt="image" src="https://github.com/user-attachments/assets/85f7f381-818d-46b1-b9b8-64901f0bfa0d" />
+
 
 * in powershell on wks01
 
