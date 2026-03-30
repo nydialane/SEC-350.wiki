@@ -97,4 +97,4 @@ set firewall group port-group AD-JOIN-UDP port 464
 
 `Add-Computer -DomainName "YourDomainName" -Credential (Get-Credential) Restart-Computer`
 
-<img width="321" height="254" alt="image" src="https://github.com/user-attachments/assets/640d82b6-d4ee-455b-ac2d-b4207a1e6fc8" />
+<img width="322" height="253" alt="image" src="https://github.com/user-attachments/assets/3259e640-3b59-473a-a782-20777ac3e8bd" />
