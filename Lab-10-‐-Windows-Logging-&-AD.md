@@ -46,6 +46,8 @@ Get-Service adws,kdc,netlogon,dns
 Add-DnsServerPrimaryZone -NetworkID "172.16.150.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure"
 
 Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
+```
+
 
 * Create A records for wks01:
 
