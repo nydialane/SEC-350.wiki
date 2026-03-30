@@ -32,7 +32,8 @@ Get-Service adws,kdc,netlogon,dns
 
 `$password = ConvertTo-SecureString "YourStrongPassword" -AsPlainText -Force`
 
-* Create the user -
+* Create the user 
+
 `New-ADUser -SamAccountName "nydia-adm" -UserPrincipalName "nydia-adm@nydia.local" -Name "nydia-adm" -Enabled $true -AccountPassword $password -ChangePasswordAtLogon $false`
 
 * Add the user to the domain admins group -
