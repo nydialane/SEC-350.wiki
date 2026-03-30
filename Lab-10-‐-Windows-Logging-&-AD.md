@@ -48,7 +48,8 @@ Add-DnsServerPrimaryZone -NetworkID "172.16.150.0/24" -ReplicationScope "Forest"
 Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
 ```
 
-
 * Create A records for wks01:
 
 `Add-DnsServerResourceRecordA -Name "wks01-nydia" -ZoneName "nydia.local" -IPv4Address "172.16.150.100"`
+
+<img width="718" height="144" alt="image" src="https://github.com/user-attachments/assets/3c407fa6-13f9-479d-88a8-42e3348d9606" />
