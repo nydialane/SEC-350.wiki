@@ -92,15 +92,23 @@ set firewall group port-group AD-JOIN-UDP port 464
 
 <img width="582" height="101" alt="image" src="https://github.com/user-attachments/assets/85f7f381-818d-46b1-b9b8-64901f0bfa0d" />
 
-* allow icmp on fw-mgmt 
+* allow icmp on fw-mgmt both ways
 
 ```
 set firewall name LAN-to-DMZ rule 11 action 'accept'
 set firewall name LAN-to-DMZ rule 11 description 'Allow ICMP'
 set firewall name LAN-to-DMZ rule 11 protocol 'icmp'
 ```
-
+```
+set firewall name DMZ-to-LAN rule 12 action 'accept'
+set firewall name DMZ-to-LAN rule 12 description 'Allow ICMP'
+set firewall name DMZ-to-LAN rule 12 protocol 'icmp'
+```
 <img width="602" height="79" alt="image" src="https://github.com/user-attachments/assets/d902cd06-44f9-4fed-bb87-93d818b333a1" />
+
+* allow icmp pings on wks01 via firewall defender
+
+<img width="817" height="477" alt="image" src="https://github.com/user-attachments/assets/52848da4-b1d7-4bfb-8bc8-ff816269d862" />
 
 
 * in powershell on wks01
