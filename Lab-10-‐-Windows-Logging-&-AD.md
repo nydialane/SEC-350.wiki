@@ -92,6 +92,16 @@ set firewall group port-group AD-JOIN-UDP port 464
 
 <img width="582" height="101" alt="image" src="https://github.com/user-attachments/assets/85f7f381-818d-46b1-b9b8-64901f0bfa0d" />
 
+* allow icmp on fw-mgmt 
+
+```
+set firewall name LAN-to-DMZ rule 11 action 'accept'
+set firewall name LAN-to-DMZ rule 11 description 'Allow ICMP'
+set firewall name LAN-to-DMZ rule 11 protocol 'icmp'
+```
+
+<img width="602" height="79" alt="image" src="https://github.com/user-attachments/assets/d902cd06-44f9-4fed-bb87-93d818b333a1" />
+
 
 * in powershell on wks01
 
