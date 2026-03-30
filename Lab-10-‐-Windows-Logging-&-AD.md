@@ -40,3 +40,13 @@ Get-Service adws,kdc,netlogon,dns
 
 `Add-ADGroupMember -Identity "Domain Admins" -Members "nydia-adm"`
 
+* Create a DNS zone and forwarder:
+
+```
+Add-DnsServerPrimaryZone -NetworkID "172.16.150.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure"
+
+Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
+
+* Create A records for wks01:
+
+Add-DnsServerResourceRecordA -Name "wks01-nydia" -ZoneName "nydia.local" -IPv4Address "172.16.150.100"
