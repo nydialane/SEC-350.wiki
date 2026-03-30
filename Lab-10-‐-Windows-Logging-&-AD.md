@@ -65,7 +65,10 @@ Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
 
 * open the appropriate ports to allow wks01 to join the domain - TCP: ~ 9 individual ports plus another range - UDP: About 5 individual ports
 
+[source](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts)
+
 * on fw-mgmt
+
 
 ```
 set firewall group port-group AD-JOIN-TCP port 53
