@@ -109,7 +109,7 @@ set firewall name DMZ-to-LAN rule 12 protocol 'icmp'
 ```
 <img width="602" height="79" alt="image" src="https://github.com/user-attachments/assets/d902cd06-44f9-4fed-bb87-93d818b333a1" />
 
-* allow icmp pings on wks01 via firewall defender
+* allow icmp pings on wks01 via firewall defender - inbound and outbound
 
 <img width="817" height="477" alt="image" src="https://github.com/user-attachments/assets/52848da4-b1d7-4bfb-8bc8-ff816269d862" />
 
