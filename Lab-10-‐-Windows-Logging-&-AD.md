@@ -53,3 +53,17 @@ Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
 `Add-DnsServerResourceRecordA -Name "wks01-nydia" -ZoneName "nydia.local" -IPv4Address "172.16.150.100"`
 
 <img width="718" height="144" alt="image" src="https://github.com/user-attachments/assets/3c407fa6-13f9-479d-88a8-42e3348d9606" />
+
+[source](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/join-computer-to-domain?tabs=powershell&pivots=windows-server-2025)
+
+* in the active directory tool 'Users and Computers' - create new computer
+
+<img width="658" height="322" alt="image" src="https://github.com/user-attachments/assets/177a5706-c6eb-45bb-9f28-2688ce48172c" />
+
+<img width="426" height="374" alt="image" src="https://github.com/user-attachments/assets/474b3d56-8350-4c13-b997-33fd01531f44" />
+
+* in powershell on wks01
+
+`Add-Computer -DomainName "YourDomainName" -Credential (Get-Credential) Restart-Computer`
+
+<img width="321" height="254" alt="image" src="https://github.com/user-attachments/assets/640d82b6-d4ee-455b-ac2d-b4207a1e6fc8" />
