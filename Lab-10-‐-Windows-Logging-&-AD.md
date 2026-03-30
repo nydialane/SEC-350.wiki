@@ -81,6 +81,9 @@ set firewall group port-group AD-JOIN-TCP port 636
 set firewall group port-group AD-JOIN-TCP port 3268
 set firewall group port-group AD-JOIN-TCP port 3269
 set firewall group port-group AD-JOIN-TCP port 49152-65535
+set firewall ipv4 name LAN-to-MGMT rule 33 action accept
+set firewall ipv4 name LAN-to-MGMT rule 33 destination group port-group AD-JOIN-TCP
+set firewall ipv4 name LAN-to-MGMT rule 33 protocol TCP
 ```
 
 <img width="589" height="184" alt="image" src="https://github.com/user-attachments/assets/5b366eb5-876a-4f3d-b9cf-648e492a7fc6" />
@@ -91,9 +94,14 @@ set firewall group port-group AD-JOIN-UDP port 88
 set firewall group port-group AD-JOIN-UDP port 123
 set firewall group port-group AD-JOIN-UDP port 389
 set firewall group port-group AD-JOIN-UDP port 464
+set firewall ipv4 name LAN-to-MGMT rule 34 action accept
+set firewall ipv4 name LAN-to-MGMT rule 34 destination group port-group AD-JOIN-UDP
+set firewall ipv4 name LAN-to-MGMT rule 34 protocol UDP
 ```
 
 <img width="582" height="101" alt="image" src="https://github.com/user-attachments/assets/85f7f381-818d-46b1-b9b8-64901f0bfa0d" />
+<img width="354" height="286" alt="image" src="https://github.com/user-attachments/assets/39a3735b-c4a4-4ba2-93fb-b53c26477cae" />
+
 
 * allow icmp on fw-mgmt both ways
 
