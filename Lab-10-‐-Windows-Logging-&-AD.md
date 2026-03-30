@@ -51,4 +51,4 @@ Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
 
 * Create A records for wks01:
 
-Add-DnsServerResourceRecordA -Name "wks01-nydia" -ZoneName "nydia.local" -IPv4Address "172.16.150.100"
+`Add-DnsServerResourceRecordA -Name "wks01-nydia" -ZoneName "nydia.local" -IPv4Address "172.16.150.100"`
