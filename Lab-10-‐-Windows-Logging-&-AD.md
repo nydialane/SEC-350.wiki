@@ -63,7 +63,8 @@ Add-DnsServerForwarder -IPAddress 172.16.150.3 -PassThru
 <img width="426" height="374" alt="image" src="https://github.com/user-attachments/assets/474b3d56-8350-4c13-b997-33fd01531f44" />
 
 
-* open the appropriate ports to allow wks01 to join the domain
+* open the appropriate ports to allow wks01 to join the domain - TCP: ~ 9 individual ports plus another range - UDP: About 5 individual ports
+
 
 ```
 set firewall group port-group AD-JOIN-TCP port 53
