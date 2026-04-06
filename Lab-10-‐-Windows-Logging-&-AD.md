@@ -144,6 +144,49 @@ nano /etc/dhcp/dhcpd.conf
 
 ## Wazuh Agents
 
+* WAZUH was not working 😢 
+
+* change IP config to point to new dns
+
+<img width="527" height="452" alt="image" src="https://github.com/user-attachments/assets/114a70d4-5a53-47f6-aec1-97521721ad97" />
+
+* remove source address on firewall rule 20 on fw-mgmt
+
+<img width="598" height="163" alt="image" src="https://github.com/user-attachments/assets/6257bd77-b808-49e2-8f8b-38f01382a7d9" />
+
 * install Wazuh agents on wks1 and mgmt02
+
+* first make a new windows group 
+
+<img width="579" height="406" alt="image" src="https://github.com/user-attachments/assets/e16dcbd9-2c1a-438b-9f0a-aeeed2b281e5" />
+
+<img width="312" height="194" alt="image" src="https://github.com/user-attachments/assets/f703b7d0-e17c-442b-8dd9-c313fb3d8ad4" />
+
+<img width="585" height="546" alt="image" src="https://github.com/user-attachments/assets/218c9460-b4ac-4199-9b24-418e73fb2e75" />
+
+* ON EDGE01 update static route
+
+```
+set protocols static route 172.16.200.0/28 next-hop 172.16.150.3
+```
+
+* copy and paste the installation command to github
+
+* access github on wks01 and copy the command in an ADMIN powershell session
+
+<img width="854" height="127" alt="image" src="https://github.com/user-attachments/assets/6f90ee2b-7d48-402d-ac6d-106bcc98bdb8" />
+
+* repeat on mgmt02
+
+* download browser
+
+<img width="784" height="614" alt="image" src="https://github.com/user-attachments/assets/bad5c575-87f5-4299-aefc-82e6875913a9" />
+
+* go to a site to download firefox
+
+NET 
+
+
+
 
 
