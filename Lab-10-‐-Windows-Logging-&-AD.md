@@ -202,7 +202,17 @@ set protocols static route 172.16.200.0/28 next-hop 172.16.150.3
 
 * RDP with adm from wks1 to mgmt02 - find event
 
+* first open 3389 on fw-mgmt
 
+```
+set firewall ipv4 name LAN-to-MGMT rule 9 action 'accept'
+set firewall ipv4 name LAN-to-MGMT rule 9 destination address '172.16.200.11'
+set firewall ipv4 name LAN-to-MGMT rule 9 destination port '3389'
+set firewall ipv4 name LAN-to-MGMT rule 9 protocol 'tcp_udp'
+```
 
+* initiate RDP on wks01
+
+<img width="698" height="623" alt="image" src="https://github.com/user-attachments/assets/2dacbdfd-43bb-4617-b6f7-14cc4439ec57" />
 
 
