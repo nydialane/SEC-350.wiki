@@ -127,3 +127,19 @@ set firewall name DMZ-to-LAN rule 12 protocol 'icmp'
 `Add-Computer -DomainName "YourDomainName" -Credential (Get-Credential) Restart-Computer`
 
 <img width="322" height="253" alt="image" src="https://github.com/user-attachments/assets/3259e640-3b59-473a-a782-20777ac3e8bd" />
+
+* restart and log into your domain admin account
+
+* there we go!
+
+<img width="567" height="441" alt="image" src="https://github.com/user-attachments/assets/2e5cadc0-964e-48bc-a1d2-ef3dbf183510" />
+
+* to remove the nydia.lan we accidentally made before 
+
+```
+nano /etc/dhcp/dhcpd.conf
+```
+
+* remove the nydia.lan
+
+
