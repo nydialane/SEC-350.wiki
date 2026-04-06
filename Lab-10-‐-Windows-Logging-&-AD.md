@@ -182,9 +182,25 @@ set protocols static route 172.16.200.0/28 next-hop 172.16.150.3
 
 <img width="784" height="614" alt="image" src="https://github.com/user-attachments/assets/bad5c575-87f5-4299-aefc-82e6875913a9" />
 
-* go to a site to download firefox
+* go to a site to download firefox then navigate to github on the browser
 
-NET 
+<img width="856" height="103" alt="image" src="https://github.com/user-attachments/assets/6665a77e-7d9d-41ee-9349-fb9ca469e715" />
+
+* wooooohooo
+
+<img width="1267" height="634" alt="image" src="https://github.com/user-attachments/assets/3b0eee47-4f59-40ff-9e0b-15e3453032db" />
+
+* tests 
+
+* log in with non admin user on wks01 - find event
+
+<img width="641" height="461" alt="image" src="https://github.com/user-attachments/assets/05a2e8e1-2805-44eb-b1c4-2f68682df3a8" />
+
+* log in with fake user - find event
+
+<img width="727" height="610" alt="image" src="https://github.com/user-attachments/assets/fa4a62b7-f8ef-4801-acec-b54de67b3a8c" />
+
+* RDP with adm from wks1 to mgmt02 - find event
 
 
 
