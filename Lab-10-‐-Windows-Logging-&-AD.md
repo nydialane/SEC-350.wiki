@@ -142,4 +142,8 @@ nano /etc/dhcp/dhcpd.conf
 
 * remove the nydia.lan
 
+## Wazuh Agents
+
+* install Wazuh agents on wks1 and mgmt02
+
 
