@@ -222,3 +222,7 @@ set firewall ipv4 name LAN-to-MGMT rule 9 protocol 'tcp_udp'
 * open the ossec.conf file and add the event number for failed log ins
 
 <img width="891" height="737" alt="image" src="https://github.com/user-attachments/assets/3c3ff517-3a6c-4e03-8509-e845183398b9" />
+
+* attempt the RDP connect with incorrect credentials
+
+<img width="676" height="644" alt="image" src="https://github.com/user-attachments/assets/169035b5-ff2b-44cd-856f-11a4362db939" />
