@@ -215,4 +215,10 @@ set firewall ipv4 name LAN-to-MGMT rule 9 protocol 'tcp_udp'
 
 <img width="698" height="623" alt="image" src="https://github.com/user-attachments/assets/2dacbdfd-43bb-4617-b6f7-14cc4439ec57" />
 
+* turn on failure auditing on mgtm02
 
+<img width="932" height="665" alt="image" src="https://github.com/user-attachments/assets/b7679881-05ed-48e9-bc9a-6f05efd87314" />
+
+* open the ossec.conf file and add the event number for failed log ins
+
+<img width="891" height="737" alt="image" src="https://github.com/user-attachments/assets/3c3ff517-3a6c-4e03-8509-e845183398b9" />
