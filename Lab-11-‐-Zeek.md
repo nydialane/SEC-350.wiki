@@ -167,9 +167,27 @@ sudo nano /opt/zeek/etc/zeekctl.cfg
 
 ## Adjusting root's PATH
 
+*  add /opt/zeek/bin to root's path and then confirm it is there
+
 ```
 sudo su
 echo 'export PATH=$PATH:/opt/zeek/bin' >> /root/.profile
 source /root/.profile
 echo $PATH
 ```
+
+<img width="807" height="83" alt="image" src="https://github.com/user-attachments/assets/6b622a22-2069-4586-b00c-d0be56166617" />
+
+*  how to use zeekctl to "deploy" a new configuration
+
+```
+zeekctl
+deploy
+status
+```
+
+<img width="520" height="521" alt="image" src="https://github.com/user-attachments/assets/e2e779b6-108e-4a21-b43c-2075f223537a" />
+
+
+
+
