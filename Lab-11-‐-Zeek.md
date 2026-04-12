@@ -131,3 +131,37 @@ type=worker
 host=zeek-nydia
 interface=ens19
 ```
+
+## networks.cfg
+
+* also edit this file-
+
+```
+sudo nano /opt/zeek/etc/networks.cfg
+```
+
+<img width="580" height="258" alt="image" src="https://github.com/user-attachments/assets/fbbb24be-3579-4342-80ce-27e0e141c237" />
+
+
+## json logging and log rotation
+
+* Zeek logs in a pipe delimited format which is kind of hard to read and even harder to parse.  We can change this default by modifying the local.zeek file.
+
+
+* add a part to the end of /opt/zeek/share/zeek/site/local.zeek file
+
+```
+sudo nano /opt/zeek/share/zeek/site/local.zeek
+```
+
+<img width="632" height="681" alt="image" src="https://github.com/user-attachments/assets/9ed05379-3b56-41c0-a9c5-1ab4e38668c4" />
+
+* Adjust the log rotation value in /opt/zeek/etc/zeekctl.cfg so that to rotates every 86400 seconds (once a day)
+
+```
+sudo nano /opt/zeek/etc/zeekctl.cfg
+```
+
+<img width="583" height="675" alt="image" src="https://github.com/user-attachments/assets/d4d127f2-3b85-4ead-a6f9-e9b308de31bc" />
+
+
