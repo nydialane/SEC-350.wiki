@@ -165,3 +165,11 @@ sudo nano /opt/zeek/etc/zeekctl.cfg
 <img width="583" height="675" alt="image" src="https://github.com/user-attachments/assets/d4d127f2-3b85-4ead-a6f9-e9b308de31bc" />
 
 
+## Adjusting root's PATH
+
+```
+sudo su
+echo 'export PATH=$PATH:/opt/zeek/bin' >> /root/.profile
+source /root/.profile
+echo $PATH
+```
