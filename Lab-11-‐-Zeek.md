@@ -91,5 +91,43 @@ curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.0
 
 sudo apt update
 sudo apt install zeek
+```
 
+* choose local
+
+<img width="568" height="432" alt="image" src="https://github.com/user-attachments/assets/cdda36ac-95ca-49e8-99bc-0218f014ff79" />
+
+## node.cfg
+
+* Rename node.cfg and edit it to add the information
+
+```
+sudo mv /opt/zeek/etc/node.cfg /opt/zeek/etc/node.orig
+sudo touch /opt/zeek/etc/node.cfg
+sudo nano /opt/zeek/etc/node.cfg
+```
+
+```
+#SEC350
+[logger]
+type=logger
+host=zeek-hermione
+#
+[manager]
+type=manager
+host=zeek-hermione
+#
+[proxy-1]
+type=proxy
+host=zeek-hermione
+#
+[worker-1]
+type=worker
+host=zeek-hermione
+interface=ens160
+#
+[worker-2]
+type=worker
+host=zeek-hermione
+interface=ens192
 ```
