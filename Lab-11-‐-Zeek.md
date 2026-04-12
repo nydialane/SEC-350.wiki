@@ -23,6 +23,11 @@
 
 <img width="381" height="228" alt="image" src="https://github.com/user-attachments/assets/2a7d4b14-3bc8-4844-929c-4c14d659c1c0" />
 
+* I had to remove a default route to get this to work! on mgmt01:
+
+```
+sudo ip route del 172.16.50.0/29 via 172.16.150.2 dev ens18
+```
 
 * DMZ-to-WAN rule for zeek to access internet
 
@@ -31,3 +36,60 @@ set firewall ipv4 name DMZ-to-WAN rule 999 description "temp rule for internet o
 set firewall ipv4 name DMZ-to-WAN rule 999 action accept
 ```
 
+## DNS and Firewall
+
+* Create a DNS entry pointing to Zeek’s management ip address
+
+* on mgmt02
+
+<img width="396" height="307" alt="image" src="https://github.com/user-attachments/assets/54312c25-2687-4dc9-b912-55ae8d2337d7" />
+
+* continue with defaults -> 172.16.200.x -> continue with defaults
+
+<img width="494" height="319" alt="image" src="https://github.com/user-attachments/assets/9e459aee-70a8-46ce-9e4b-20e650da3ca2" />
+
+* new DNS entry
+
+<img width="348" height="306" alt="image" src="https://github.com/user-attachments/assets/586be48c-ebb7-4a7c-acf4-47db7c2c2cf9" />
+
+<img width="340" height="248" alt="image" src="https://github.com/user-attachments/assets/29884af9-b056-435b-bf2e-27fe39404fb8" />
+
+* on edge01 - Create a DMZ-to-WAN firewall rule that allows UDP 123 for all DMZ hosts (network time protocol)
+
+```
+set firewall ipv4 name DMZ-to-WAN rule 40 description "Allow UDP port 123"
+set firewall ipv4 name DMZ-to-WAN rule 40 action accept
+set firewall ipv4 name DMZ-to-WAN rule 40 destination port 123
+set firewall ipv4 name DMZ-to-WAN rule 40 protocol tcp
+```
+
+<img width="565" height="130" alt="image" src="https://github.com/user-attachments/assets/1c12ac44-bcaf-48b3-bc9d-d3ddec84e7ca" />
+
+## NTP
+
+* Install the ntp apt package and configure the service to start on boot, then start it.
+
+* on mgmt01/zeek
+
+```
+sudo apt install ntp
+sudo systemctl start ntp
+sudo systemctl enable ntp 
+sudo systemctl status ntp
+ntpq -p
+```
+
+<img width="564" height="382" alt="image" src="https://github.com/user-attachments/assets/e367afbf-59e8-48d1-b394-5440cd920c8e" />
+
+
+## Installing Zeek
+
+```
+echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
+
+curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/zeek.gpg > /dev/null
+
+sudo apt update
+sudo apt install zeek
+
+```
