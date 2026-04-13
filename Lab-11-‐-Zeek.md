@@ -244,5 +244,40 @@ scp /tmp/http_capture.pcap nydia@172.16.50.6:/home/nydia/http_capture.pcap
 
 <img width="1271" height="80" alt="image" src="https://github.com/user-attachments/assets/8a726e82-8811-405d-b8bb-98cbf8e3903b" />
 
+## Traveler
+
+* start a capture on edge01
+
+```
+timeout 60 tcpdump -i eth0 -w /tmp/traveler_capture.pcap
+```
+
+* on traveler:
+     * Browse to nginx (http)
+     * SSH to jump
+     * RDP to wks01
+
+<img width="1026" height="764" alt="image" src="https://github.com/user-attachments/assets/8bdc8727-3145-4a25-9ad7-222da6bffaa0" />
+
+* these didn't all work but it still generated logs
+
+* send it to mgmt01/zeek
+
+```
+scp /tmp/traveler_capture.pcap nydia@172.16.50.6:/home/nydia/http_capture.pcap
+```
+
+*  process the pcap on mgmt01/zeek
+
+```
+/opt/zeek/bin/zeek -C -r /home/nydia/traveler_capture.pcap policy/tuning/json-logs.zeek
+```
+
+* cat the http file for nginx server
+
+<img width="1275" height="244" alt="image" src="https://github.com/user-attachments/assets/ca048fbe-e45e-4ab3-a49b-ca8323fa5cfe" />
+
+* cat 
+
 
 
