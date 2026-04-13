@@ -1,9 +1,11 @@
+# Intro
+
 > [!IMPORTANT]
 > Scenario: You are interviewing for a solid position, and you have passed the first round. The next round is the technical portion, where you have been given two weeks to complete & upload a recorded demonstration instead of submitting a written submission with screenshots. In order to demonstrate your proficiency, the approximate 15-20-minute recorded demo should present your infrastructure as a client tour, where you illustrate and prove relevant configurations mentioned below.
 
 ***
 
-Same Hosts using the same IPs: 
+# IPs
 
 * traveler 
     * **10.0.17.24 (WAN/24)**
@@ -29,7 +31,7 @@ Same Hosts using the same IPs:
 
 ***
 
-## Get the basics of each device setup:
+# Get the basics of each device setup:
 
 * hostname
      * linux
@@ -81,8 +83,9 @@ Same Hosts using the same IPs:
 
 * put on DMZ network adapter
 
-* edit /etc/netplan/50-cloud-init.yaml
+* edit /etc/netplan/50-cloud-init.yaml then `sudo netplan apply`
 
 <img width="251" height="215" alt="image" src="https://github.com/user-attachments/assets/4d39462b-ba87-46c5-b0a7-2cf8dc9f29e8" />
 
+<img width="813" height="300" alt="image" src="https://github.com/user-attachments/assets/58341a3b-df11-452b-9b88-42f8d4481dfe" />
 
