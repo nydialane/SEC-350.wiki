@@ -188,6 +188,24 @@ status
 
 <img width="520" height="521" alt="image" src="https://github.com/user-attachments/assets/e2e779b6-108e-4a21-b43c-2075f223537a" />
 
+# Zeek Local Logs
+
+*  start a capture on edge01
+
+```
+timeout 60 tcpdump -i eth2 -w /tmp/dns_capture.pcap port 53
+```
+
+* make some noise - on wks01 browse to a site and do a nslookup of some others
+
+<img width="1004" height="766" alt="image" src="https://github.com/user-attachments/assets/f5d5d685-35b0-4817-b371-f084d4754d39" />
+
+* Make sure to let the packet capture time out naturally. If not, it will corrupt the file
+
+* send the packet capture from edge01 to mgmt01/zeek
 
 
+```
+scp /tmp/dns_capture.pcap nydia@172.16.50.6:/home/nydia/dns_capture.pcap
+```
 
