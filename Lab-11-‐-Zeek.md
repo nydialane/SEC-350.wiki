@@ -204,8 +204,15 @@ timeout 60 tcpdump -i eth2 -w /tmp/dns_capture.pcap port 53
 
 * send the packet capture from edge01 to mgmt01/zeek
 
+* i have to clear the default route again `sudo ip route del 172.16.50.0/29 via 172.16.150.2 dev ens18`
 
 ```
 scp /tmp/dns_capture.pcap nydia@172.16.50.6:/home/nydia/dns_capture.pcap
+```
+
+*  process the pcap on mgmt01/zeek
+
+```
+/opt/zeek/bin/zeek -C -r /home/<username>/dns_capture.pcap policy/tuning/json-logs.zeek
 ```
 
