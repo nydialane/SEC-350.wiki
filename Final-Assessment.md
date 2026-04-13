@@ -33,28 +33,26 @@
 
 # Get the basics of each device setup:
 
-* hostname
-     * linux
+hostname
+* linux
+```
+hostnamectl set-hostname <>
+```
 
-            hostnamectl set-hostname <>
+add sudo named user
 
-* ip addr/network adapter
-* add sudo named user
+* windows 
 
-     * windows 
+``` 
+net user /add [username] [password]
+net localgroup administrators [username] /add
+```           
 
-            
-            net user /add [username] [password]
-            net localgroup administrators [username] /add
-            
+linux
 
-     * linux
-
-            
-             sudo adduser <username>` then `sudo adduser <username> sudo
-
-
-
+```
+sudo adduser <username>` then `sudo adduser <username> sudo
+```
 
 ***            
 
