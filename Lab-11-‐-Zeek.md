@@ -285,6 +285,10 @@ scp /tmp/traveler_capture.pcap nydia@172.16.50.6:/home/nydia/http_capture.pcap
 
 
 
+### Reflection
+
+I really disliked this lab. The log transfer is so messy and would work occasionally even when I did the same exact thing. I couldn't get RDP to work on traveler :(
+
 
 
 
