@@ -114,4 +114,9 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 <img width="531" height="290" alt="image" src="https://github.com/user-attachments/assets/960d1546-e930-4cfb-9ce0-27509aec844d" />
 
+***
+
+## edge01 config
+
+* add the necessary adapters and assign them properly
 
