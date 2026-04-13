@@ -4,21 +4,27 @@
 ***
 
 Same Hosts using the same IPs: 
-* traveler
 
-* edge01
-
+* traveler 
+    * ** 10.0.17.24 (WAN/24)**
+* edge01 
+    * ** eth0 - 10.0.17.124 (WAN/24)**
+    * ** eth1 - 172.16.150.2 (LAN/24)**
+    * ** eth2 - 172.16.50.2 (DMZ/29)**
 * nginx
-
+    * ** 172.16.50.3 (DMZ/29)**
 * jump
-
+    * ** 172.16.50.4 (DMZ/29)**
 * wks01
-
+    * ** 172.16.150.50 (LAN/24)**
 * fw-mgmt
-
-* mgmt01
-
-* mgmt02
-
+    * ** eth0 - 172.16.150.3 (LAN/24)**
+    * ** eth1 - 172.16.200.2 (MGMT/28)**
+* mgmt01 (linux)
+    * ** 172.16.150.10 (LAN/24)**
+* mgmt02 (windows)
+    * ** 172.16.200.11 (MGMT/28)**
 * wazuh
+    * ** 172.16.200.10 (MGMT/28)**
+
 
