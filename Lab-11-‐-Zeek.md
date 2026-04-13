@@ -216,3 +216,33 @@ scp /tmp/dns_capture.pcap nydia@172.16.50.6:/home/nydia/dns_capture.pcap
 /opt/zeek/bin/zeek -C -r /home/nydia/dns_capture.pcap policy/tuning/json-logs.zeek
 ```
 
+* cat dns.log to find information
+
+* i couldn't get it to display wks01 IP - but you can clearly see the address i searched
+
+<img width="1269" height="64" alt="image" src="https://github.com/user-attachments/assets/311bd704-44db-4d00-8177-abfcc3829b66" />
+
+* start a http capture on edge01
+
+```
+timeout 60 tcpdump -i eth1 -w /tmp/http_capture.pcap port 80
+```
+
+* view a few different pages on wks01 
+
+* send it to mgmt01/zeek
+
+```
+scp /tmp/http_capture.pcap nydia@172.16.50.6:/home/nydia/http_capture.pcap
+```
+
+*  process the pcap on mgmt01/zeek
+
+```
+/opt/zeek/bin/zeek -C -r /home/nydia/http_capture.pcap policy/tuning/json-logs.zeek
+```
+
+<img width="1271" height="80" alt="image" src="https://github.com/user-attachments/assets/8a726e82-8811-405d-b8bb-98cbf8e3903b" />
+
+
+
