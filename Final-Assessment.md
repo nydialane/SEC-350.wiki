@@ -77,6 +77,12 @@ Same Hosts using the same IPs:
 
 ### jump
 
+* add nydia and nydia-adm account
 
+* put on DMZ network adapter
+
+* edit /etc/netplan/50-cloud-init.yaml
+
+<img width="251" height="215" alt="image" src="https://github.com/user-attachments/assets/4d39462b-ba87-46c5-b0a7-2cf8dc9f29e8" />
 
 
