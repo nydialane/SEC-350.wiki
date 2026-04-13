@@ -122,11 +122,11 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 * add the necessary adapters and assign them properly
 
-<img width="254" height="93" alt="image" src="https://github.com/user-attachments/assets/b3d67ea5-70d2-4e34-81c8-cb2a2937bbbb" />
-
 * net0 - WAN
 * net1 - LAN
-* net2 - DMZ
+* net2 - DMZ 
+
+<img width="254" height="93" alt="image" src="https://github.com/user-attachments/assets/b3d67ea5-70d2-4e34-81c8-cb2a2937bbbb" />
 
 * set hostname
 
