@@ -91,6 +91,7 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 * put on DMZ network adapter
 
+* edit /etc/netplan/50-cloud-init.yaml then `sudo netplan apply`
 
 <img width="256" height="213" alt="image" src="https://github.com/user-attachments/assets/94b06667-21a1-4f49-843c-c4d679940584" />
 
