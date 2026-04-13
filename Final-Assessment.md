@@ -102,5 +102,11 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 * put on MGMT network adapter
 
- 
+<img width="399" height="227" alt="image" src="https://github.com/user-attachments/assets/8d21a399-8826-47c0-8049-694fda790061" />
+
+### wazuh
+
+* put on MGMT network adapter
+
+
 
