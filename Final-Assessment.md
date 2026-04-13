@@ -85,10 +85,13 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 <img width="251" height="215" alt="image" src="https://github.com/user-attachments/assets/4d39462b-ba87-46c5-b0a7-2cf8dc9f29e8" />
 
-<img width="474" height="295" alt="image" src="https://github.com/user-attachments/assets/601c14df-5cb8-430f-8e9b-ceefa6371f5d" />
+<img width="263" height="219" alt="image" src="https://github.com/user-attachments/assets/274c28a2-d033-408f-a6c0-0e5e2ab575c6" />
 
 ### nginx
 
 * put on DMZ network adapter
 
 
+<img width="256" height="213" alt="image" src="https://github.com/user-attachments/assets/94b06667-21a1-4f49-843c-c4d679940584" />
+
+<img width="510" height="292" alt="image" src="https://github.com/user-attachments/assets/e0931ec6-2bec-401a-8c07-e1a2fd6b321e" />
