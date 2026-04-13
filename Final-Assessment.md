@@ -29,3 +29,54 @@ Same Hosts using the same IPs:
 
 ***
 
+## Get the basics of each device setup:
+
+* hostname
+     * linux
+
+            hostnamectl set-hostname <>
+
+* ip addr/network adapter
+* add sudo named user
+
+     * windows 
+
+            
+            net user /add [username] [password]
+            net localgroup administrators [username] /add
+            
+
+     * linux
+
+            
+             sudo adduser <username>` then `sudo adduser <username> sudo
+
+
+
+
+***            
+
+### wks01
+
+* change network adapter to LAN
+
+<img width="380" height="216" alt="image" src="https://github.com/user-attachments/assets/0d1f1eb9-9789-4d39-8ffe-73732423b8e8" />
+
+### traveler 
+
+* on WAN network adapter
+
+<img width="382" height="215" alt="image" src="https://github.com/user-attachments/assets/79be7874-2e49-4a5b-a33a-b0d20df340f9" />
+
+
+### mgmt01
+
+* change network adapter to LAN
+
+<img width="722" height="252" alt="image" src="https://github.com/user-attachments/assets/eb3e8b8a-0137-46bf-95ff-56e2eae66bcf" />
+
+### jump
+
+
+
+
