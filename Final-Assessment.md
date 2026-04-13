@@ -108,5 +108,10 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 * put on MGMT network adapter
 
+* edit /etc/netplan/50-cloud-init.yaml then `sudo netplan apply`
+
+<img width="264" height="216" alt="image" src="https://github.com/user-attachments/assets/58a4a35f-97d7-4261-8a05-7999eecc1f1a" />
+
+<img width="531" height="290" alt="image" src="https://github.com/user-attachments/assets/960d1546-e930-4cfb-9ce0-27509aec844d" />
 
 
