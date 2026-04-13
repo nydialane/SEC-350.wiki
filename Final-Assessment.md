@@ -118,5 +118,29 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 ## edge01 config
 
+[previous config](https://github.com/nydialane/SEC-350/wiki/Lab-01-%E2%80%90-Routing-and-DMZ#configuring-rw01)
+
 * add the necessary adapters and assign them properly
+
+<img width="254" height="93" alt="image" src="https://github.com/user-attachments/assets/b3d67ea5-70d2-4e34-81c8-cb2a2937bbbb" />
+
+* net0 - WAN
+* net1 - LAN
+* net2 - DMZ
+
+* set hostname
+
+```
+configure
+set system host-name edge01-nydia
+commit
+save
+```
+
+* add sudo user
+
+```
+set system login user nydia-adm full-name "nydia-adm"
+set system login user <username> authentication plaintext-password <password>
+```
 
