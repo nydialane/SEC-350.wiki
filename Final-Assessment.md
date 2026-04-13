@@ -144,3 +144,5 @@ set system login user nydia-adm full-name "nydia-adm"
 set system login user <username> authentication plaintext-password <password>
 ```
 
+<img width="315" height="69" alt="image" src="https://github.com/user-attachments/assets/47ee76f8-7936-4d9c-a99e-1fab2b959358" />
+
