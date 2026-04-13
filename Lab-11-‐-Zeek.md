@@ -254,7 +254,7 @@ timeout 60 tcpdump -i eth0 -w /tmp/traveler_capture.pcap
 
 * on traveler:
      * Browse to nginx (http)
-     * SSH to jump
+     * SSH to jump (10.0.17.124)
      * RDP to wks01
 
 <img width="1026" height="764" alt="image" src="https://github.com/user-attachments/assets/8bdc8727-3145-4a25-9ad7-222da6bffaa0" />
@@ -277,7 +277,14 @@ scp /tmp/traveler_capture.pcap nydia@172.16.50.6:/home/nydia/http_capture.pcap
 
 <img width="1275" height="244" alt="image" src="https://github.com/user-attachments/assets/ca048fbe-e45e-4ab3-a49b-ca8323fa5cfe" />
 
-* cat 
+* cat ssh.log
+
+<img width="1271" height="70" alt="image" src="https://github.com/user-attachments/assets/65afa21b-928b-41f6-ab2f-81bb0844f804" />
+
+* i could not get RDP working xOx
+
+
+
 
 
 
