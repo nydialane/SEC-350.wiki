@@ -193,7 +193,7 @@ status
 *  start a capture on edge01
 
 ```
-timeout 60 tcpdump -i eth2 -w /tmp/dns_capture.pcap port 53
+timeout 60 tcpdump -i eth1 -w /tmp/dns_capture.pcap port 53
 ```
 
 * make some noise - on wks01 browse to a site and do a nslookup of some others
@@ -213,6 +213,6 @@ scp /tmp/dns_capture.pcap nydia@172.16.50.6:/home/nydia/dns_capture.pcap
 *  process the pcap on mgmt01/zeek
 
 ```
-/opt/zeek/bin/zeek -C -r /home/<username>/dns_capture.pcap policy/tuning/json-logs.zeek
+/opt/zeek/bin/zeek -C -r /home/nydia/dns_capture.pcap policy/tuning/json-logs.zeek
 ```
 
