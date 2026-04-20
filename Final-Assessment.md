@@ -210,3 +210,50 @@ set service dns forwarding system
 
 * check dns on nginx 
 
+<img width="691" height="147" alt="image" src="https://github.com/user-attachments/assets/5bb4233d-1adc-44e0-939c-ac2d6942b2b4" />
+
+* Configuring nginx on nginx
+
+```
+sudo apt update
+
+sudo apt upgrade
+
+sudo apt install nginx
+
+cd /var/www/html
+
+sudo nano index.nginx-debian.html
+
+```
+
+<img width="442" height="152" alt="image" src="https://github.com/user-attachments/assets/fa08da5a-645d-46f0-b919-b1b01b019c58" />
+
+* set firewall zones
+
+```
+set firewall zone WAN
+set firewall zone DMZ
+set firewall zone LAN
+set firewall zone WAN member interface eth0
+set firewall zone LAN member interface eth1
+set firewall zone DMZ member interface eth2
+```
+
+* WAN and DMZ firewalls
+
+* Firewalls for WAN and DMZ
+
+```
+set firewall ipv4 name WAN-to-DMZ default-action drop
+set firewall ipv4 name DMZ-to-WAN default-action drop
+set firewall ipv4 name WAN-to-DMZ default-log 
+set firewall ipv4 name DMZ-to-WAN default-log
+```
+
+* Assigning Firewalls to Zones
+
+```
+set firewall zone WAN from DMZ firewall name DMZ-to-WAN 
+set firewall zone DMZ from WAN firewall name WAN-to-DMZ 
+```
