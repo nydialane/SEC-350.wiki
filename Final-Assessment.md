@@ -202,9 +202,10 @@ set nat source rule 10 translation address masquerade
 
 ```
 set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding listen-address 172.16.150.2
 
 set service dns forwarding allow-from 172.16.50.0/29
-
+set service dns forwarding allow-from 172.16.150.0/24
 set service dns forwarding system
 ```
 
@@ -257,3 +258,13 @@ set firewall ipv4 name DMZ-to-WAN default-log
 set firewall zone WAN from DMZ firewall name DMZ-to-WAN 
 set firewall zone DMZ from WAN firewall name WAN-to-DMZ 
 ```
+
+* Allowing established connections back out again
+
+```
+set firewall ipv4 name DMZ-to-WAN rule 1 action 'accept'
+set firewall ipv4 name DMZ-to-WAN rule 1 description 'Allow established/related from WAN'
+set firewall ipv4 name DMZ-to-WAN rule 1 state established
+set firewall ipv4 name DMZ-to-WAN rule 1 state related
+```
+
