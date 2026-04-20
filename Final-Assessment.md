@@ -171,3 +171,12 @@ set interfaces ethernet eth2 address 172.16.50.2/29
 <img width="734" height="229" alt="image" src="https://github.com/user-attachments/assets/5ea9b279-9ed7-47fb-b6c8-54a1a70e56b2" />
 
 
+* Set default gateway and DNS server
+
+```
+set protocols static route 0.0.0.0/0 net-hop 10.0.17.2
+
+set system name-server 10.0.17.2
+```
+
+
