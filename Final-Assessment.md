@@ -146,3 +146,28 @@ set system login user <username> authentication plaintext-password <password>
 
 <img width="315" height="69" alt="image" src="https://github.com/user-attachments/assets/47ee76f8-7936-4d9c-a99e-1fab2b959358" />
 
+* Add descriptions for ethernet connections
+
+```
+set interfaces ethernet eth0 description SEC350-WAN 
+
+set interfaces ethernet eth1 description SEC350-LAN 
+
+set interfaces ethernet eth2 description SEC350-DMZ
+```
+
+* Set interface IPs
+
+```
+set interfaces ethernet eth0 address 10.0.17.124/24
+
+set interfaces ethernet eth1 address 172.16.150.2/24
+
+set interfaces ethernet eth2 address 172.16.50.2/29
+
+```
+
+
+<img width="734" height="229" alt="image" src="https://github.com/user-attachments/assets/5ea9b279-9ed7-47fb-b6c8-54a1a70e56b2" />
+
+
