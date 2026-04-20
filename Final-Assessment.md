@@ -419,3 +419,8 @@ set interfaces ethernet eth1 address 172.16.200.2/28
 
 <img width="738" height="194" alt="image" src="https://github.com/user-attachments/assets/9e56e7db-ce53-4ae5-9069-b30b65feb3fb" />
 
+* set gateway next-hop (static route) & name server to your edge01’s LAN interface address
+
+```
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+```
