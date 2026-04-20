@@ -231,7 +231,7 @@ sudo nano index.nginx-debian.html
 <img width="442" height="152" alt="image" src="https://github.com/user-attachments/assets/fa08da5a-645d-46f0-b919-b1b01b019c58" />
 
 
-# edge01 config
+# edge01 config (cont)
 
 * set firewall zones
 
