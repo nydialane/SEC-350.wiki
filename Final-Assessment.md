@@ -116,7 +116,7 @@ sudo adduser <username>` then `sudo adduser <username> sudo
 
 ***
 
-## edge01 config
+# edge01 config
 
 [previous config](https://github.com/nydialane/SEC-350/wiki/Lab-01-%E2%80%90-Routing-and-DMZ#configuring-rw01)
 
