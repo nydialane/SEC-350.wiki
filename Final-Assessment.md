@@ -179,4 +179,34 @@ set protocols static route 0.0.0.0/0 net-hop 10.0.17.2
 set system name-server 10.0.17.2
 ```
 
+* Configuring fw01 for NAT and DNS Forwarding on fw01
+
+```
+set nat source rule 10 description "NAT FROM DMZ to WAN"
+
+set nat source rule 10 outbound-interface name eth0
+
+set nat source rule 10 source address 172.16.50.0/29
+
+set nat source rule 10 translation address masquerade
+```
+
+<img width="438" height="196" alt="image" src="https://github.com/user-attachments/assets/55d197f5-e455-4b01-bdfe-66292a7506fd" />
+
+* check if nginx can ping the gateway
+
+<img width="511" height="148" alt="image" src="https://github.com/user-attachments/assets/ce39c810-980d-4d83-84a8-baab9f402b7b" />
+
+
+* Configuring edge01 for DNS forwarding
+
+```
+set service dns forwarding listen-address 172.16.50.2
+
+set service dns forwarding allow-from 172.16.50.0/29
+
+set service dns forwarding system
+```
+
+* check dns on nginx 
 
