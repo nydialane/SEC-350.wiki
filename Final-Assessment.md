@@ -241,6 +241,8 @@ set firewall zone LAN member interface eth1
 set firewall zone DMZ member interface eth2
 ```
 
+
+
 * WAN and DMZ firewalls
 
 * Firewalls for WAN and DMZ
@@ -252,13 +254,6 @@ set firewall ipv4 name WAN-to-DMZ default-log
 set firewall ipv4 name DMZ-to-WAN default-log
 ```
 
-* Assigning Firewalls to Zones
-
-```
-set firewall zone WAN from DMZ firewall name DMZ-to-WAN 
-set firewall zone DMZ from WAN firewall name WAN-to-DMZ 
-```
-
 * Allowing established connections back out again
 
 ```
@@ -268,3 +263,113 @@ set firewall ipv4 name DMZ-to-WAN rule 1 state established
 set firewall ipv4 name DMZ-to-WAN rule 1 state related
 ```
 
+<img width="601" height="82" alt="image" src="https://github.com/user-attachments/assets/4aaa720c-bc98-4c09-9b9b-c37b3b5731b4" />
+
+
+```
+set firewall ipv4 name WAN-to-DMZ rule 1 action 'accept'
+set firewall ipv4 name WAN-to-DMZ rule 1 description 'Allow established/related WAN->DMZ'
+set firewall ipv4 name WAN-to-DMZ rule 1 state established 
+set firewall ipv4 name WAN-to-DMZ rule 1 state related 
+```
+
+<img width="596" height="95" alt="image" src="https://github.com/user-attachments/assets/36c6884a-d083-4118-8a9f-fec132e2368a" />
+
+
+```
+set firewall ipv4 name WAN-to-DMZ rule 10 action 'accept'
+set firewall ipv4 name WAN-to-DMZ rule 10 description 'HTTP/HTTPS traveler to nginx'
+set firewall ipv4 name WAN-to-DMZ rule 10 destination address '172.16.50.3'
+set firewall ipv4 name WAN-to-DMZ rule 10 destination port '80,443'
+set firewall ipv4 name WAN-to-DMZ rule 10 protocol 'tcp'
+```
+
+<img width="609" height="146" alt="image" src="https://github.com/user-attachments/assets/2787cb92-da9d-4f58-900e-5f0351380aef" />
+
+
+```
+set firewall ipv4 name WAN-to-DMZ rule 20 action 'accept'
+set firewall ipv4 name WAN-to-DMZ rule 20 description 'SSH traveler to jump'
+set firewall ipv4 name WAN-to-DMZ rule 20 destination address '172.16.50.4'
+set firewall ipv4 name WAN-to-DMZ rule 20 destination port '22'
+set firewall ipv4 name WAN-to-DMZ rule 20 protocol 'tcp'
+```
+
+<img width="605" height="143" alt="image" src="https://github.com/user-attachments/assets/29f30f2a-bc15-4c7d-8ad0-8fc4d9d07bdd" />
+
+```
+set firewall ipv4 name WAN-to-LAN default-action drop
+set firewall ipv4 name WAN-to-LAN default-log
+set firewall ipv4 name WAN-to-LAN rule 1 action accept
+set firewall ipv4 name WAN-to-LAN rule 1 description 'Allow established/related WAN->LAN'
+set firewall ipv4 name WAN-to-LAN rule 1 state established 
+set firewall ipv4 name WAN-to-LAN rule 1 state related 
+```
+
+<img width="593" height="100" alt="image" src="https://github.com/user-attachments/assets/98b7dac3-c968-4f63-b6e4-680a9617b712" />
+
+
+
+```
+set firewall ipv4 name LAN-to-DMZ default-action 'drop'
+set firewall ipv4 name LAN-to-DMZ default-log
+set firewall ipv4 name LAN-to-DMZ rule 1 action 'accept'
+set firewall ipv4 name LAN-to-DMZ rule 1 description 'Allow established/related LAN->DMZ'
+set firewall ipv4 name LAN-to-DMZ rule 1 state established 
+set firewall ipv4 name LAN-to-DMZ rule 1 state related 
+```
+
+<img width="597" height="98" alt="image" src="https://github.com/user-attachments/assets/5757af98-02f0-4621-af30-698882a3d9cd" />
+
+
+```
+set firewall ipv4 name LAN-to-DMZ rule 20 action 'accept'
+set firewall ipv4 name LAN-to-DMZ rule 20 description 'HTTP mgmt->nginx'
+set firewall ipv4 name LAN-to-DMZ rule 20 destination address '172.16.50.3'
+set firewall ipv4 name LAN-to-DMZ rule 20 destination port '80,443'
+set firewall ipv4 name LAN-to-DMZ rule 20 protocol 'tcp'
+```
+<img width="609" height="148" alt="image" src="https://github.com/user-attachments/assets/78f023a0-ca93-4a2c-81a0-637711d2af21" />
+
+```
+set firewall ipv4 name LAN-to-WAN default-action 'drop'
+set firewall ipv4 name LAN-to-WAN enable-default-log
+set firewall ipv4 name LAN-to-WAN rule 1 action 'accept'
+set firewall ipv4 name LAN-to-WAN rule 1 description 'Allow LAN->WAN established/related'
+set firewall ipv4 name LAN-to-WAN rule 1 state established enable
+set firewall ipv4 name LAN-to-WAN rule 1 state related enable
+```
+
+````
+set firewall ipv4 name DMZ-to-LAN default-action 'drop'
+set firewall ipv4 name DMZ-to-LAN enable-default-log
+set firewall ipv4 name DMZ-to-LAN rule 1 action 'accept'
+set firewall ipv4 name DMZ-to-LAN rule 1 description 'Allow established/related DMZ->LAN'
+set firewall ipv4 name DMZ-to-LAN rule 1 state established enable
+set firewall ipv4 name DMZ-to-LAN rule 1 state related enable
+set firewall ipv4 name DMZ-to-LAN rule 10 action 'accept'
+```
+
+```
+set firewall ipv4 name DMZ-to-LAN rule 10 description 'Wazuh agent logs to manager'
+set firewall ipv4 name DMZ-to-LAN rule 10 destination address '172.16.200.10'
+set firewall ipv4 name DMZ-to-LAN rule 10 destination port '1514-1515'
+set firewall ipv4 name DMZ-to-LAN rule 10 protocol 'tcp'
+```
+
+
+
+* zone assignments
+
+```
+set firewall zone WAN from DMZ firewall name 'DMZ-to-WAN'
+set firewall zone WAN from LAN firewall name 'LAN-to-WAN'
+set firewall zone DMZ from WAN firewall name 'WAN-to-DMZ'
+set firewall zone DMZ from LAN firewall name 'LAN-to-DMZ'
+set firewall zone LAN from WAN firewall name 'WAN-to-LAN'
+set firewall zone LAN from DMZ firewall name 'DMZ-to-LAN'
+```
+
+
+commit
+save
