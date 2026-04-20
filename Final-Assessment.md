@@ -333,30 +333,36 @@ set firewall ipv4 name LAN-to-DMZ rule 20 protocol 'tcp'
 
 ```
 set firewall ipv4 name LAN-to-WAN default-action 'drop'
-set firewall ipv4 name LAN-to-WAN enable-default-log
+set firewall ipv4 name LAN-to-WAN default-log
 set firewall ipv4 name LAN-to-WAN rule 1 action 'accept'
 set firewall ipv4 name LAN-to-WAN rule 1 description 'Allow LAN->WAN established/related'
-set firewall ipv4 name LAN-to-WAN rule 1 state established enable
-set firewall ipv4 name LAN-to-WAN rule 1 state related enable
+set firewall ipv4 name LAN-to-WAN rule 1 state established 
+set firewall ipv4 name LAN-to-WAN rule 1 state related 
 ```
 
-````
+<img width="592" height="100" alt="image" src="https://github.com/user-attachments/assets/dd5fd175-f643-47c3-b7ff-58985b948f4f" />
+
+```
 set firewall ipv4 name DMZ-to-LAN default-action 'drop'
-set firewall ipv4 name DMZ-to-LAN enable-default-log
+set firewall ipv4 name DMZ-to-LAN default-log
 set firewall ipv4 name DMZ-to-LAN rule 1 action 'accept'
 set firewall ipv4 name DMZ-to-LAN rule 1 description 'Allow established/related DMZ->LAN'
-set firewall ipv4 name DMZ-to-LAN rule 1 state established enable
-set firewall ipv4 name DMZ-to-LAN rule 1 state related enable
-set firewall ipv4 name DMZ-to-LAN rule 10 action 'accept'
+set firewall ipv4 name DMZ-to-LAN rule 1 state established 
+set firewall ipv4 name DMZ-to-LAN rule 1 state related 
 ```
 
+<img width="599" height="101" alt="image" src="https://github.com/user-attachments/assets/90336017-c6e7-4a0e-baef-44fac639ba6b" />
+
+
 ```
+set firewall ipv4 name DMZ-to-LAN rule 10 action 'accept'
 set firewall ipv4 name DMZ-to-LAN rule 10 description 'Wazuh agent logs to manager'
 set firewall ipv4 name DMZ-to-LAN rule 10 destination address '172.16.200.10'
 set firewall ipv4 name DMZ-to-LAN rule 10 destination port '1514-1515'
 set firewall ipv4 name DMZ-to-LAN rule 10 protocol 'tcp'
 ```
 
+<img width="612" height="147" alt="image" src="https://github.com/user-attachments/assets/442e99cb-f389-4dc0-b8df-c384de689c56" />
 
 
 * zone assignments
@@ -370,6 +376,5 @@ set firewall zone LAN from WAN firewall name 'WAN-to-LAN'
 set firewall zone LAN from DMZ firewall name 'DMZ-to-LAN'
 ```
 
+<img width="601" height="147" alt="image" src="https://github.com/user-attachments/assets/18e5d3b6-bc96-4058-906e-52b511ce5515" />
 
-commit
-save
