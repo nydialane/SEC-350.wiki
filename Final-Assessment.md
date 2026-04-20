@@ -377,3 +377,45 @@ set firewall zone LAN from DMZ firewall name 'DMZ-to-LAN'
 
 <img width="601" height="147" alt="image" src="https://github.com/user-attachments/assets/18e5d3b6-bc96-4058-906e-52b511ce5515" />
 
+# config fw-mgmt
+
+* add network adapter and asisgn properly
+
+<img width="687" height="78" alt="image" src="https://github.com/user-attachments/assets/7d2e4c3d-51fe-46c6-9b2c-2c41629dfff9" />
+
+
+* set hostname
+
+```
+configure
+set system host-name fw-mgmt-nydia
+commit
+save
+```
+
+* add sudo user
+
+```
+set system login user nydia-adm full-name "nydia-adm"
+set system login user <username> authentication plaintext-password <password>
+```
+
+* Add descriptions for ethernet connections
+
+```
+set interfaces ethernet eth0 description SEC350-LAN
+
+set interfaces ethernet eth1 description SEC350-MGMT
+```
+
+* Set interface IPs
+
+```
+set interfaces ethernet eth0 address 172.16.150.3/24
+
+set interfaces ethernet eth1 address 172.16.200.2/28
+
+```
+
+<img width="738" height="194" alt="image" src="https://github.com/user-attachments/assets/9e56e7db-ce53-4ae5-9069-b30b65feb3fb" />
+
