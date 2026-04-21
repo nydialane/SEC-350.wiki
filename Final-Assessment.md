@@ -449,3 +449,73 @@ set firewall ipv4 name MGMT-to-LAN default-log
 set firewall zone MGMT from LAN firewall name LAN-to-MGMT
 set firewall zone LAN from MGMT firewall name MGMT-to-LAN
 ```
+
+
+* allow 1514,1515 tcp from LAN to wazuh
+
+```
+set firewall ipv4 name LAN-to-MGMT rule 10 description "Allow 1514,1515/tcp from LAN to wazuh"
+set firewall ipv4 name LAN-to-MGMT rule 10 action accept
+set firewall ipv4 name LAN-to-WAN rule 10 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-WAN rule 10 destination port 1514-1515
+set firewall ipv4 name LAN-to-WAN rule 10 protocol tcp
+
+```
+
+<img width="639" height="135" alt="image" src="https://github.com/user-attachments/assets/3417ca60-8cf3-4e56-a04d-60ff62805bc3" />
+
+
+* allow 443/tcp from mgmt01 to wazuh
+
+
+```
+set firewall ipv4 name LAN-to-MGMT rule 20 description "Allow 443/tcp from mgmt01 to wazuh"
+set firewall ipv4 name LAN-to-MGMT rule 20 action accept
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
+```
+
+<img width="630" height="195" alt="image" src="https://github.com/user-attachments/assets/aa67bfc3-1885-4f33-ac26-50478029ea09" />
+
+*allow 22/tcp from mgmt01 to wazuh
+
+```
+set firewall ipv4 name LAN-to-MGMT rule 30 description "Allow 22/tcp from mgmt01 to wazuh"
+set firewall ipv4 name LAN-to-MGMT rule 30 action accept
+set firewall ipv4 name LAN-to-MGMT rule 30 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-MGMT rule 30 destination port 22
+set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
+```
+
+<img width="628" height="191" alt="image" src="https://github.com/user-attachments/assets/1e522a3a-496a-4690-9fcf-068b14bb0587" />
+
+* allow established traffic back through related firewall
+```
+set firewall ipv4 name LAN-to-MGMT rule 1 description "Allow any established traffic ack through from LAN to MGMT"
+set firewall ipv4 name LAN-to-MGMT rule 1 action accept
+set firewall ipv4 name LAN-to-MGMT rule 1 state established
+set firewall ipv4 name LAN-to-MGMT rule 1 state related
+```
+
+* MGMT-to-LAN
+allows initiation from MGMT any connection to the LAN
+
+```
+set firewall ipv4 name MGMT-to-LAN rule 10 description "Allow MGMT to LAN all connections"
+set firewall ipv4 name  MGMT-to-LAN rule 10 action accept
+
+```
+
+* allow established traffic back through related firewall
+
+```
+set firewall ipv4 name MGMT-to-LAN rule 1 description "Allow any established traffic back through from MGMT to LAN"
+set firewall ipv4 name MGMT-to-LAN rule 1 action accept
+set firewall ipv4 name MGMT-to-LAN rule 1 state established
+set firewall ipv4 name MGMT-to-LAN rule 1 state related
+
+```
+
