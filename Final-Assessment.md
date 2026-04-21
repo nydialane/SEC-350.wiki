@@ -519,3 +519,10 @@ set firewall ipv4 name MGMT-to-LAN rule 1 state related
 
 ```
 
+On fw-mgmt, Enable RIP on eth0(LAN) and advertise the MGMT network
+
+`set protocols rip interface eth0`
+
+share routes to the management network
+
+`set protocols rip network '172.16.200.0/28'`
