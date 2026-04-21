@@ -436,3 +436,16 @@ set service dns forwarding allow-from 172.16.200.0/28
 
 set service dns forwarding system
 ```
+
+```
+set firewall zone LAN
+set firewall zone MGMT
+set firewall zone LAN member interface eth0
+set firewall zone MGMT member interface eth1
+set firewall ipv4 name LAN-to-MGMT default-action drop
+set firewall ipv4 name LAN-to-MGMT default-log 
+set firewall ipv4 name MGMT-to-LAN default-action drop
+set firewall ipv4 name MGMT-to-LAN default-log 
+set firewall zone MGMT from LAN firewall name LAN-to-MGMT
+set firewall zone LAN from MGMT firewall name MGMT-to-LAN
+```
